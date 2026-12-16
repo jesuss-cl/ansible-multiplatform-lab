@@ -1,0 +1,14 @@
+---
+- name: Configuración Apache automatizada
+  hosts: linux
+  gather_facts: false
+  become: true
+  pre_tasks:
+    - name: Comprobar autorización operativa
+      ansible.builtin.import_tasks: tasks/authorize.yml
+      tags: [always]
+    - name: Recopilar facts después de la autorización
+      ansible.builtin.setup:
+      tags: [always]
+  roles:
+    - apache

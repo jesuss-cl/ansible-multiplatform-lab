@@ -1,0 +1,13 @@
+#SPDX-License-Identifier: MIT-0
+---
+galaxy_info:
+  role_name: apache
+  author: Jesús Cantos López
+  description: Apache y página Jinja2 en Ubuntu y Fedora de laboratorio.
+  license: MIT
+  min_ansible_version: "2.20"
+  galaxy_tags:
+    - linux
+    - apache
+    - laboratory
+dependencies: []

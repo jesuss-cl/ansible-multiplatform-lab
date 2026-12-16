@@ -1,0 +1,30 @@
+---
+- name: Configuración inicial del servidor Ubuntu
+  hosts: ubuntu
+  gather_facts: false
+  become: true
+  pre_tasks:
+    - name: Comprobar autorización operativa
+      ansible.builtin.import_tasks: tasks/authorize.yml
+      tags: [always]
+    - name: Recopilar facts después de la autorización
+      ansible.builtin.setup:
+      tags: [always]
+    - name: Comprobar Ubuntu
+      ansible.builtin.assert:
+        that: ansible_facts['distribution'] == 'Ubuntu'
+  tasks:
+    - name: Actualizar caché APT si está caducada
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Instalar paquetes básicos
+      ansible.builtin.apt:
+        name:
+          - curl
+          - wget
+          - git
+          - htop
+          - vim
+          - net-tools
+        state: present

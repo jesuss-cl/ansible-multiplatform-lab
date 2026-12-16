@@ -1,0 +1,10 @@
+---
+ansible_connection: winrm
+ansible_user: automation
+ansible_port: 5986
+ansible_winrm_scheme: https
+ansible_winrm_transport: ntlm
+ansible_winrm_server_cert_validation: validate
+ansible_become: false
+# Credencial por prompt en el play Windows o Vault local.
+# El certificado debe ser válido para ansible_host y su CA confiable.

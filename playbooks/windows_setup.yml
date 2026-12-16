@@ -1,0 +1,18 @@
+---
+- name: Configuración básica Windows
+  hosts: windows
+  gather_facts: false
+  become: false
+  pre_tasks:
+    - name: Comprobar autorización operativa
+      ansible.builtin.import_tasks: tasks/authorize.yml
+      tags: [always]
+  tasks:
+    - name: Crear carpeta
+      ansible.windows.win_file:
+        path: C:\Ansible
+        state: directory
+    - name: Crear archivo prueba
+      ansible.windows.win_copy:
+        content: "Configurado con Ansible"
+        dest: C:\Ansible\prueba.txt

@@ -1,0 +1,12 @@
+---
+- name: Reiniciar Apache Ubuntu
+  ansible.builtin.service:
+    name: apache2
+    state: restarted
+  when: ansible_facts['distribution'] == 'Ubuntu'
+
+- name: Reiniciar Apache Fedora
+  ansible.builtin.service:
+    name: httpd
+    state: restarted
+  when: ansible_facts['distribution'] == 'Fedora'

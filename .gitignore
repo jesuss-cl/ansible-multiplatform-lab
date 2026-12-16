@@ -1,0 +1,83 @@
+# Entornos virtuales, cachés y herramientas de desarrollo
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.cache/
+.ansible/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+collections/ansible_collections/
+
+# Archivos auxiliares del sistema operativo y del editor
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.code-workspace
+.history/
+
+# Inventario privado, entorno y credenciales
+inventories/local/
+.env
+.env.*
+!.env.example
+.vault-pass*
+.vault_pass*
+vault-pass*
+vault_pass*
+vault-password*
+*.vault
+credentials.json
+secrets.yml
+.netrc
+
+# Claves privadas y certificados
+*.key
+*.pem
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+
+# Registros, resultados y evidencias sin revisar
+*.log
+*.log.*
+logs/
+*.retry
+artifacts/
+evidence-private/
+
+# Copias de seguridad y archivos temporales
+backups/
+*.bak
+*.backup
+*.orig
+*.old
+*~
+*.tmp
+tmp/
+*.swp
+*.swo
+.#*
+
+# Discos, imágenes y snapshots de máquinas virtuales
+*.pvm/
+*.hdd/
+*.qcow2
+*.vdi
+*.vmdk
+*.iso
+*.dmg
+
+# Almacenamiento privado del laboratorio y artefactos de recuperación
+.ansible-lab-private/
+.ansible-lab-runtime/

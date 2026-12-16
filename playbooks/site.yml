@@ -1,0 +1,9 @@
+---
+- name: Preparar utilidades Ubuntu
+  ansible.builtin.import_playbook: primer_playbook.yml
+- name: Preparar htop en Linux
+  ansible.builtin.import_playbook: playbook_multiplataforma.yaml
+- name: Configurar Apache en Linux
+  ansible.builtin.import_playbook: playbook_con_rol.yaml
+- name: Configurar Windows
+  ansible.builtin.import_playbook: windows_setup.yml

@@ -1,0 +1,6 @@
+---
+ansible_connection: ssh
+ansible_user: automation
+ansible_become_method: sudo
+# Clave SSH verificada y --ask-become-pass cuando corresponda.
+# Sin contraseñas ni rutas de claves personales.

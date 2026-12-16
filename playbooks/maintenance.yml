@@ -1,0 +1,28 @@
+---
+# Independiente de site.yml; no reinicia automáticamente el sistema.
+- name: Actualización general de Ubuntu bajo autorización de mantenimiento
+  hosts: ubuntu
+  gather_facts: false
+  become: true
+  pre_tasks:
+    - name: Comprobar autorización operativa
+      ansible.builtin.import_tasks: tasks/authorize.yml
+      tags: [always]
+    - name: Exigir aprobación específica del mantenimiento
+      ansible.builtin.assert:
+        that: lab_maintenance_authorized | default(false) | bool
+        fail_msg: Se requiere lab_maintenance_authorized=true y un plan de recuperación.
+      tags: [always]
+    - name: Recopilar facts después de la autorización
+      ansible.builtin.setup:
+      tags: [always]
+    - name: Comprobar Ubuntu
+      ansible.builtin.assert:
+        that: ansible_facts['distribution'] == 'Ubuntu'
+  tasks:
+    - name: Actualizar caché APT
+      ansible.builtin.apt:
+        update_cache: true
+    - name: Actualizar paquetes del sistema
+      ansible.builtin.apt:
+        upgrade: dist

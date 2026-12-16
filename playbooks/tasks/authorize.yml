@@ -1,0 +1,13 @@
+---
+- name: Exigir habilitación explícita para operaciones sobre el laboratorio
+  ansible.builtin.assert:
+    that:
+      - lab_execution_authorized | default(false) | bool
+      - inventory_hostname != 'localhost'
+      - ansible_connection | default('ssh') != 'local'
+    fail_msg: >-
+      Ejecución bloqueada. Requiere autorización operativa independiente,
+      inventario local revisado y lab_execution_authorized=true.
+    quiet: true
+  tags:
+    - always

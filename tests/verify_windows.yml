@@ -1,0 +1,32 @@
+---
+# Requiere autorización operativa: conecta por WinRM.
+- name: Verificar la configuración básica de Windows
+  hosts: windows
+  gather_facts: false
+  become: false
+  pre_tasks:
+    - name: Comprobar autorización operativa
+      ansible.builtin.import_tasks: ../playbooks/tasks/authorize.yml
+      tags: [always]
+  tasks:
+    - name: Consultar la carpeta
+      ansible.windows.win_stat:
+        path: C:\Ansible
+      register: windows_directory
+    - name: Verificar la carpeta
+      ansible.builtin.assert:
+        that:
+          - windows_directory['stat']['exists']
+          - windows_directory['stat']['isdir']
+    - name: Consultar archivo y checksum
+      ansible.windows.win_stat:
+        path: C:\Ansible\prueba.txt
+        get_checksum: true
+        checksum_algorithm: sha256
+      register: windows_file
+    - name: Verificar archivo y contenido UTF-8
+      ansible.builtin.assert:
+        that:
+          - windows_file['stat']['exists']
+          - not windows_file['stat']['isdir']
+          - windows_file['stat']['checksum'] == ('Configurado con Ansible' | hash('sha256'))

@@ -1,0 +1,57 @@
+---
+# Requiere autorización operativa: consulta VM y HTTP.
+- name: Verificar Apache en Linux
+  hosts: linux
+  gather_facts: false
+  become: true
+  pre_tasks:
+    - name: Comprobar autorización operativa
+      ansible.builtin.import_tasks: ../playbooks/tasks/authorize.yml
+      tags: [always]
+    - name: Recopilar facts tras autorización
+      ansible.builtin.setup:
+      tags: [always]
+    - name: Comprobar distribuciones contempladas
+      ansible.builtin.assert:
+        that: ansible_facts['distribution'] in ['Ubuntu', 'Fedora']
+  tasks:
+    - name: Consultar los servicios
+      ansible.builtin.service_facts:
+    - name: Verificar servicio activo y habilitado
+      vars:
+        apache_unit: "{{ 'apache2.service' if ansible_facts['distribution'] == 'Ubuntu' else 'httpd.service' }}"
+      ansible.builtin.assert:
+        that:
+          - apache_unit in ansible_facts['services']
+          - ansible_facts['services'][apache_unit]['state'] == 'running'
+          - ansible_facts['services'][apache_unit]['status'] == 'enabled'
+    - name: Consultar los permisos de la página
+      ansible.builtin.stat:
+        path: /var/www/html/index.html
+      register: apache_page
+    - name: Verificar propietario y modo
+      ansible.builtin.assert:
+        that:
+          - apache_page['stat']['exists']
+          - apache_page['stat']['isreg']
+          - apache_page['stat']['uid'] == 0
+          - apache_page['stat']['gid'] == 0
+          - apache_page['stat']['mode'] == '0644'
+    - name: Consultar HTTP desde el controlador sin proxy
+      ansible.builtin.uri:
+        url: "http://{{ ansible_host }}/"
+        status_code: 200
+        return_content: true
+        use_proxy: false
+        follow_redirects: none
+      delegate_to: localhost
+      become: false
+      register: apache_http
+      no_log: true
+    - name: Verificar contenido servido
+      ansible.builtin.assert:
+        that:
+          - (ansible_facts['hostname'] | e) in apache_http['content']
+          - (ansible_facts['distribution'] | e) in apache_http['content']
+          - (apache_page_heading | default('Servidor configurado con Ansible') | e) in apache_http['content']
+      no_log: true

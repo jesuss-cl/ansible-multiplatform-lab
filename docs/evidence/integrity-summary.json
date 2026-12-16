@@ -1,0 +1,155 @@
+{
+  "original_unchanged": true,
+  "backup_content_matches_original": true,
+  "original_regular_files": 1497,
+  "manifest_entries": 1747,
+  "comparison": [
+    "relative_paths",
+    "types",
+    "sha256_regular_files",
+    "sizes",
+    "modes",
+    "mtime_ns_original",
+    "symlink_targets"
+  ],
+  "original_secret_values_found_in_public_tree": false,
+  "original_account_or_absolute_path_found_in_public_tree": false,
+  "source_backup_work_regular_files_have_independent_inodes": true,
+  "limitations": [
+    "No ACL/xattr equality certification",
+    "Not a universal secret scanner",
+    "No remote functional tests",
+    "Backup retains original credentials and must stay private"
+  ],
+  "original_users_and_hosts_found_in_public_tree": false,
+  "markdown_local_links_valid": true,
+  "python_scripts_parse": true,
+  "summary_scope": {
+    "document_type": "sanitized structured summary, not a literal log",
+    "sections_from_different_moments": true,
+    "note": "Each section has its own source and moment; the sections must not be read as a single simultaneous run."
+  },
+  "academic_historical_context": {
+    "applies_to_top_level_fields": [
+      "original_unchanged",
+      "backup_content_matches_original",
+      "original_regular_files",
+      "manifest_entries",
+      "comparison",
+      "original_secret_values_found_in_public_tree",
+      "original_account_or_absolute_path_found_in_public_tree",
+      "source_backup_work_regular_files_have_independent_inodes",
+      "limitations",
+      "original_users_and_hosts_found_in_public_tree",
+      "markdown_local_links_valid",
+      "python_scripts_parse"
+    ],
+    "scope": "Historical audit from the professionalization phase: the original academic project and its private backup were compared with a private initial manifest, and the public tree of that moment was checked for original secret values, accounts, absolute paths, users and hosts, local Markdown links and Python parsing.",
+    "describes_v9_professional_set": false,
+    "original_manifest_included": false
+  },
+  "professional_integrity_v9": {
+    "baseline": "V9",
+    "consolidated_in_part": 90,
+    "professional_files_verified": 39,
+    "professional_files_expected": 39,
+    "manifest_sha256": "381BFBE459D232F612A3739A3CE0D8C58442041C08EB01918E800C7283FA7A74",
+    "manifest_included_in_professional_set": false,
+    "applies_to_later_modifications": false,
+    "preceding_storage_recovery": {
+      "source_part": 89,
+      "event": "input/output error (EIO) on external storage; modifications suspended",
+      "method": "preventive recovery using a strict manifest-based inclusion list",
+      "professional_files_verified": 39,
+      "cause_confirmed": false,
+      "physical_health_certified": false
+    }
+  },
+  "local_validation_v9": {
+    "baseline": "V9",
+    "source": "explicit fields of the Part 90 application report",
+    "inventory": "fictitious example inventory",
+    "static_controls_passed": 146,
+    "static_controls_total": 146,
+    "yaml_files_validated": 19,
+    "local_ansible_checks_passed": 18,
+    "local_ansible_checks_total": 18,
+    "syntax_checks_passed": 8,
+    "list_hosts_checks_passed": 8,
+    "static_controls_are_part_of_one_local_check": true,
+    "python_dependencies_verified_by_version": 18,
+    "static_validator_exit_code": 0,
+    "ansible_validator_exit_code": 0,
+    "remote_functional_tests_run": false,
+    "private_inventory_accessed": false
+  },
+  "historical_reconstruction": {
+    "source_part": 78,
+    "platform": "macOS ARM64",
+    "python": "3.14.4",
+    "ansible_core": "2.20.5",
+    "pywinrm": "0.5.0",
+    "pyyaml": "6.0.3",
+    "jinja2": "3.1.6",
+    "collection": "ansible.windows 3.5.0",
+    "python_packages_installed_from_verified_artifacts": 18,
+    "collection_declared_files_verified": 608,
+    "collection_files_note": "608 files are declared in FILES.json; a later documented comparison also counted the MANIFEST.json and FILES.json metadata files, 610 in total, so both figures are consistent.",
+    "documented_installation_procedures_executed_as_written": false,
+    "full_virtualenv_binary_equality_proven": false,
+    "other_platforms_verified": false,
+    "absence_of_vulnerabilities_proven": false
+  },
+  "historical_functional_regression": {
+    "source_parts": [
+      76,
+      77
+    ],
+    "result": "passed",
+    "ubuntu_server_tasks": 9,
+    "fedora_server_tasks": 9,
+    "windows_11_tasks": 5,
+    "total_tasks": 23,
+    "scope": "Verification of the resulting state: Linux services, web content and permissions, and the Windows test folder and file. Not full provisioning.",
+    "initial_fedora_http_check_failed": true,
+    "initial_fedora_http_failure_resolution": "Firewall restriction resolved through an authorized and limited intervention; operational details are not published.",
+    "repeated_on_v9": false,
+    "guest_rebuild_from_scratch_proven": false,
+    "five_vms_simultaneous_operation_proven": false,
+    "firewall_change_persistence_after_reboot_verified": false
+  },
+  "heuristic_secret_audit": {
+    "source_part": 81,
+    "detected_candidates": 0,
+    "scope": "Heuristic review of the professional set examined at that time.",
+    "absence_of_secrets_guaranteed": false,
+    "historical_credentials_rotation_accredited": false
+  },
+  "git_exclusion_tests": {
+    "source_part": 82,
+    "passed": 17,
+    "total": 17,
+    "scope": "Temporary test repository.",
+    "definitive_repository_created": false,
+    "equivalent_to_actual_index_or_history_audit": false
+  },
+  "limitations_and_publication": {
+    "public_release_approved": false,
+    "actual_git_index_audit_pending": true,
+    "actual_git_history_audit_pending": true,
+    "credential_review_and_rotation_pending": true,
+    "license_and_attribution_pending": true,
+    "definitive_publishable_set_pending": true,
+    "secret_and_operational_data_audit_pending": true,
+    "full_provisioning_tested": false,
+    "universal_idempotence_proven": false,
+    "mermaid_parser_and_rendering_verified": false,
+    "powershell_examples_verified": false,
+    "raw_private_logs_included": false
+  },
+  "provenance": {
+    "v9_results": "Explicit fields of the Part 90 application report.",
+    "historical_results": "Curated summary of previously reported results whose report hashes were checked locally during the Part 91 preparation; not a fresh execution nor an automatic extraction of all original fields.",
+    "detailed_records": "Kept private, outside the professional set."
+  }
+}

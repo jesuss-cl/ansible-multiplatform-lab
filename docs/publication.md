@@ -1,0 +1,68 @@
+# Preparación de la publicación
+
+Guía breve para preparar y revisar la publicación del conjunto profesional
+ansible-multiplatform-lab. Complementa las condiciones de
+[security.md](security.md) y el índice de [evidencias](evidence/README.md).
+
+## Estado de referencia
+
+El conjunto se distribuye bajo la licencia MIT, con Jesús Cantos López como
+titular; el texto completo figura en [LICENSE.md](../LICENSE.md). La línea
+base V12 se consolidó y certificó durante la Parte 93 mediante validación
+local: 49 de 49 archivos coincidentes con su manifiesto, 156 de 156 controles
+estáticos y 18 de 18 comprobaciones locales, sin conexión con los sistemas
+administrados. Antes de V9, una regresión funcional histórica completó 23
+tareas de verificación sobre Ubuntu Server, Fedora Server y Windows 11, y no
+se ha repetido sobre las líneas base posteriores. Ninguno de esos resultados
+autoriza por sí mismo una publicación. El proyecto no se presenta como
+validado funcionalmente sobre las líneas base recientes, seguro para
+producción ni compatible con cinco invitados.
+
+## Comprobaciones antes de cada publicación
+
+1. Mantener el original académico y sus respaldos en una ubicación privada
+   independiente, fuera de cualquier repositorio.
+2. Confirmar que LICENSE.md, los metadatos del rol y la documentación
+   mantienen coherentes la licencia y la atribución.
+3. Comprobar que las credenciales históricas no forman parte del conjunto ni
+   se reutilizan, y rotarlas antes de reutilizar, reactivar o exponer los
+   sistemas del laboratorio.
+4. Repetir las pruebas operativas autorizadas sobre la línea base que vaya a
+   publicarse, o presentar la regresión funcional existente como histórica,
+   sin atribuirse resultados no obtenidos.
+5. Revisar la documentación, las evidencias, las capturas, las rutas, los
+   nombres y los inventarios del conjunto que vaya a publicarse.
+6. Validar localmente su línea base con ambos validadores.
+7. Preparar el repositorio desde una copia limpia y verificada, a partir de
+   una lista explícita de archivos y con autorización del titular, y revisar
+   el listado preparado.
+8. Confirmar las exclusiones mediante git check-ignore.
+9. Auditar secretos y datos operativos del conjunto final y revisar el índice
+   y el historial de Git antes de configurar cualquier remoto.
+10. Obtener la autorización explícita del titular para publicar.
+
+No basta con que .gitignore exista: complementa la lista explícita, pero no la
+sustituye. Los 17 casos de exclusión superados históricamente en un
+repositorio temporal de prueba no sustituyen la revisión de los archivos
+preparados para cada commit.
+
+## Evidencias históricas y pendientes
+
+[evidence/README.md](evidence/README.md) indexa los resúmenes saneados
+disponibles: las validaciones locales de V9 y V12, la regresión funcional
+histórica, la reconstrucción del entorno, la auditoría heurística de secretos
+y las pruebas de exclusiones Git. Sus registros detallados se conservan de
+forma privada y no deben publicarse sin una revisión de privacidad.
+
+Siguen pendientes, entre otras evidencias: resultados de primera y segunda
+aplicación de los playbooks de configuración, una nueva comprobación del
+servicio, la respuesta HTTP, la carpeta y el checksum de Windows sobre la
+línea base que se publique, las versiones de los invitados y la fecha de cada
+prueba. No incluir la memoria académica o capturas antiguas sin revisar sus
+datos.
+
+## Descripción breve
+
+Laboratorio Ansible para Ubuntu, Fedora y Windows desde macOS, derivado de un
+TFG de ASIR, con rol Apache, validación local y procedimientos de
+verificación.

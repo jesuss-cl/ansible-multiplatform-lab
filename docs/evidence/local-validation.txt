@@ -1,0 +1,171 @@
+EVIDENCIA SANEADA: VALIDACIÓN LOCAL DEL CONJUNTO PROFESIONAL
+
+Este archivo contiene dos secciones independientes:
+
+1. Registro histórico: salida saneada de una validación local anterior a la
+   validación de la línea base V9, conservada sin cambios. Las rutas del
+   entorno de ejecución se sustituyen por marcadores (<PROJECT>,
+   <LOCAL_RUNTIME> y <PYTHON_ENV>) y los destinos son los alias ficticios del
+   inventario de ejemplo. No es el registro literal de la validación de V9.
+2. Resumen estructurado de la validación local de la línea base V9, realizada
+   durante la Parte 90. No es salida literal de Terminal ni de los
+   validadores.
+
+Ninguna de las dos secciones incluye pruebas funcionales remotas. La
+procedencia y los límites de cada evidencia figuran en docs/evidence/README.md.
+
+===============================================================================
+SECCIÓN 1. REGISTRO HISTÓRICO: SALIDA SANEADA, CONSERVADA SIN CAMBIOS
+===============================================================================
+CHECK static-validator
+EXIT 0
+YAML files: 19
+Remote functional tests: NOT RUN
+Static checks: 146 | failures: 0
+CHECK ansible-version
+EXIT 0
+ansible [core 2.20.5]
+  config file = <PROJECT>/ansible.cfg
+  configured module search path = ['<LOCAL_RUNTIME>/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = <PYTHON_ENV>/lib/python3.14/site-packages/ansible
+  ansible collection location = <PYTHON_ENV>/lib/python3.14/site-packages
+  executable location = <PYTHON_ENV>/lib/python3.14/site-packages/ansible/cli/adhoc.py
+  python version = 3.14.4 (main, Apr  7 2026, 13:13:20) [Clang 21.0.0 (clang-2100.0.123.102)] (<PYTHON_ENV>/bin/python)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.3 (with libyaml v0.2.5)
+CHECK syntax:playbooks/maintenance.yml
+EXIT 0
+playbook: playbooks/maintenance.yml
+CHECK hosts:playbooks/maintenance.yml
+EXIT 0
+playbook: playbooks/maintenance.yml
+
+  play #1 (ubuntu): Actualización general de Ubuntu bajo autorización de mantenimiento	TAGS: []
+    pattern: ['ubuntu']
+    hosts (1):
+      ubuntu_server
+CHECK syntax:playbooks/playbook_con_rol.yaml
+EXIT 0
+playbook: playbooks/playbook_con_rol.yaml
+CHECK hosts:playbooks/playbook_con_rol.yaml
+EXIT 0
+playbook: playbooks/playbook_con_rol.yaml
+
+  play #1 (linux): Configuración Apache automatizada	TAGS: []
+    pattern: ['linux']
+    hosts (2):
+      ubuntu_server
+      fedora_server
+CHECK syntax:playbooks/playbook_multiplataforma.yaml
+EXIT 0
+playbook: playbooks/playbook_multiplataforma.yaml
+CHECK hosts:playbooks/playbook_multiplataforma.yaml
+EXIT 0
+playbook: playbooks/playbook_multiplataforma.yaml
+
+  play #1 (linux): Instalar htop en las distribuciones Linux del laboratorio	TAGS: []
+    pattern: ['linux']
+    hosts (2):
+      ubuntu_server
+      fedora_server
+CHECK syntax:playbooks/primer_playbook.yml
+EXIT 0
+playbook: playbooks/primer_playbook.yml
+CHECK hosts:playbooks/primer_playbook.yml
+EXIT 0
+playbook: playbooks/primer_playbook.yml
+
+  play #1 (ubuntu): Configuración inicial del servidor Ubuntu	TAGS: []
+    pattern: ['ubuntu']
+    hosts (1):
+      ubuntu_server
+CHECK syntax:playbooks/site.yml
+EXIT 0
+playbook: playbooks/site.yml
+CHECK hosts:playbooks/site.yml
+EXIT 0
+playbook: playbooks/site.yml
+
+  play #1 (ubuntu): Configuración inicial del servidor Ubuntu	TAGS: []
+    pattern: ['ubuntu']
+    hosts (1):
+      ubuntu_server
+
+  play #2 (linux): Instalar htop en las distribuciones Linux del laboratorio	TAGS: []
+    pattern: ['linux']
+    hosts (2):
+      ubuntu_server
+      fedora_server
+
+  play #3 (linux): Configuración Apache automatizada	TAGS: []
+    pattern: ['linux']
+    hosts (2):
+      ubuntu_server
+      fedora_server
+
+  play #4 (windows): Configuración básica Windows	TAGS: []
+    pattern: ['windows']
+    hosts (1):
+      win11
+CHECK syntax:playbooks/windows_setup.yml
+EXIT 0
+playbook: playbooks/windows_setup.yml
+CHECK hosts:playbooks/windows_setup.yml
+EXIT 0
+playbook: playbooks/windows_setup.yml
+
+  play #1 (windows): Configuración básica Windows	TAGS: []
+    pattern: ['windows']
+    hosts (1):
+      win11
+CHECK syntax:tests/verify_linux.yml
+EXIT 0
+playbook: tests/verify_linux.yml
+CHECK hosts:tests/verify_linux.yml
+EXIT 0
+playbook: tests/verify_linux.yml
+
+  play #1 (linux): Verificar Apache en Linux	TAGS: []
+    pattern: ['linux']
+    hosts (2):
+      fedora_server
+      ubuntu_server
+CHECK syntax:tests/verify_windows.yml
+EXIT 0
+playbook: tests/verify_windows.yml
+CHECK hosts:tests/verify_windows.yml
+EXIT 0
+playbook: tests/verify_windows.yml
+
+  play #1 (windows): Verificar la configuración básica de Windows	TAGS: []
+    pattern: ['windows']
+    hosts (1):
+      win11
+SUMMARY: 18 local checks; 0 failed
+Remote functional tests: NOT RUN
+===============================================================================
+FIN DE LA SECCIÓN 1
+===============================================================================
+
+===============================================================================
+SECCIÓN 2. RESUMEN ESTRUCTURADO DE LA VALIDACIÓN LOCAL DE V9
+Elaborado a partir de campos explícitos del informe de aplicación de la
+Parte 90. No es salida literal de Terminal ni de los validadores.
+===============================================================================
+Línea base: V9, acreditada durante la Parte 90
+Archivos profesionales coincidentes con el manifiesto de V9: 39 de 39
+Controles del validador estático: 146 de 146 satisfactorios
+Archivos YAML validados: 19 de 19
+Comprobaciones locales de Ansible: 18 de 18 satisfactorias
+  - --syntax-check: 8 de 8 playbooks
+  - --list-hosts: 8 de 8 playbooks
+Dependencias Python verificadas por versión: 18 de 18
+Código de salida de validate_static.py y validate_ansible.py: 0 en ambos
+Pruebas funcionales remotas durante esa validación: no ejecutadas
+Inventario utilizado: inventario ficticio de ejemplo, sin acceso al privado
+
+Notas:
+- Los 146 controles estáticos forman parte de una de las 18 comprobaciones
+  locales y no se suman a ellas.
+- Estos resultados no se extienden a modificaciones posteriores del conjunto
+  profesional, que requieren una nueva validación.

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="480" viewBox="0 0 1600 480" role="img" aria-labelledby="aml-title aml-desc">
+  <title id="aml-title">Ansible Multiplatform Lab · Infrastructure Automation</title>
+  <desc id="aml-desc">Cabecera del proyecto Ansible Multiplatform Lab, con el subtítulo Infrastructure Automation y la línea Linux, Windows y macOS. A la derecha, un esquema conceptual, no una topología de red, muestra un controlador conectado con tres sistemas administrados.</desc>
+  <defs>
+    <pattern id="aml-dots" x="1096" y="72" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.5" fill="#94A3B8" fill-opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <!-- Fondo opaco azul noche -->
+  <rect width="1600" height="480" fill="#0B1220"/>
+
+  <!-- Identidad textual: el tamaño del título deja margen para fuentes
+       alternativas más anchas sin invadir el esquema -->
+  <rect x="112" y="138" width="48" height="6" rx="3" fill="#38BDF8"/>
+  <text x="112" y="228" fill="#F8FAFC" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="66" font-weight="700">Ansible Multiplatform Lab</text>
+  <text x="112" y="284" fill="#38BDF8" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="34" font-weight="400">Infrastructure Automation</text>
+  <text x="112" y="334" fill="#94A3B8" font-family="Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="24" letter-spacing="1">Linux <tspan fill="#38BDF8">·</tspan> Windows <tspan fill="#38BDF8">·</tspan> macOS</text>
+
+  <!-- Esquema conceptual: un controlador y tres sistemas administrados -->
+  <rect x="1096" y="72" width="392" height="336" rx="24" fill="#1E293B" fill-opacity="0.45"/>
+  <rect x="1096" y="72" width="392" height="336" rx="24" fill="url(#aml-dots)"/>
+  <rect x="1096.75" y="72.75" width="390.5" height="334.5" rx="23.25" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Conexiones de administración -->
+  <g fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round">
+    <path d="M1264 240 C1312 240 1308 140 1356 140"/>
+    <path d="M1264 240 L1356 240"/>
+    <path d="M1264 240 C1312 240 1308 340 1356 340"/>
+  </g>
+
+  <!-- Controlador -->
+  <rect x="1128" y="184" width="136" height="112" rx="16" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+  <g fill="#94A3B8" fill-opacity="0.7">
+    <circle cx="1148" cy="203" r="4"/>
+    <circle cx="1162" cy="203" r="4"/>
+    <circle cx="1176" cy="203" r="4"/>
+  </g>
+  <path d="M1129 220 H1263" stroke="#94A3B8" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M1150 240 L1166 254 L1150 268" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1178 268 H1206" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Sistemas administrados -->
+  <g fill="#1E293B" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.5">
+    <rect x="1356" y="106" width="104" height="68" rx="14"/>
+    <rect x="1356" y="206" width="104" height="68" rx="14"/>
+    <rect x="1356" y="306" width="104" height="68" rx="14"/>
+  </g>
+  <g stroke="#94A3B8" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round">
+    <path d="M1378 131 H1416 M1378 149 H1416"/>
+    <path d="M1378 231 H1416 M1378 249 H1416"/>
+    <path d="M1378 331 H1416 M1378 349 H1416"/>
+  </g>
+  <g fill="#38BDF8">
+    <circle cx="1438" cy="131" r="4.5"/>
+    <circle cx="1438" cy="231" r="4.5"/>
+    <circle cx="1438" cy="331" r="4.5"/>
+  </g>
+  <g fill="#94A3B8" fill-opacity="0.5">
+    <circle cx="1438" cy="149" r="4.5"/>
+    <circle cx="1438" cy="249" r="4.5"/>
+    <circle cx="1438" cy="349" r="4.5"/>
+  </g>
+
+  <!-- Puertos de conexión -->
+  <g fill="#38BDF8">
+    <circle cx="1356" cy="140" r="4.5"/>
+    <circle cx="1356" cy="240" r="4.5"/>
+    <circle cx="1356" cy="340" r="4.5"/>
+  </g>
+  <circle cx="1264" cy="240" r="6" fill="#0B1220" stroke="#38BDF8" stroke-width="2.5"/>
+</svg>

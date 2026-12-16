@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>{{ apache_page_title | e }}</title>
+</head>
+<body>
+    <h1>{{ apache_page_heading | e }}</h1>
+    <p>Hostname: {{ ansible_facts['hostname'] | e }}</p>
+    <p>Sistema operativo: {{ ansible_facts['distribution'] | e }}</p>
+</body>
+</html>

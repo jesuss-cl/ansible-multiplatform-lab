@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Escaparate documental e interactivo de Ansible Multiplatform Lab: automatización de Ubuntu Server, Fedora Server y Windows 11 desde un controlador macOS ARM64.">
+<title>Ansible Multiplatform Lab · Escaparate técnico</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" hidden>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.2 3"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+</svg>
+
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="#inicio">
+      <svg class="brand__mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="1" y="9" width="10" height="10" rx="2.5" fill="none" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M11 14H15M15 14C17 14 17 6 20 6M15 14H20M15 14C17 14 17 22 20 22" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="20" y="3" width="7" height="6" rx="1.5" fill="#94A3B8"/>
+        <rect x="20" y="11" width="7" height="6" rx="1.5" fill="#94A3B8"/>
+        <rect x="20" y="19" width="7" height="6" rx="1.5" fill="#94A3B8"/>
+      </svg>
+      <span class="brand__name">Ansible Multiplatform Lab</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones" data-nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-list" data-nav-toggle hidden>
+        <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-menu"/></svg>
+        <span>Secciones</span>
+      </button>
+      <ul class="site-nav__list" id="site-nav-list">
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#arquitectura">Arquitectura</a></li>
+        <li><a href="#diagramas">Diagramas</a></li>
+        <li><a href="#playbooks">Playbooks</a></li>
+        <li><a href="#flujo">Flujo</a></li>
+        <li><a href="#seguridad">Seguridad</a></li>
+        <li><a href="#evidencias">Evidencias</a></li>
+        <li><a href="#reproducibilidad">Reproducibilidad</a></li>
+        <li><a href="#documentacion">Documentación</a></li>
+        <li><a href="#limitaciones">Limitaciones</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">Trabajo de Fin de Grado de ASIR · Automatización de infraestructura multiplataforma</p>
+      <h1 class="hero__title" id="hero-title">Ansible Multiplatform Lab</h1>
+      <p class="hero__tagline">Una infraestructura. <span>Tres sistemas.</span> Un controlador.</p>
+      <p class="hero__lead">Un controlador macOS ARM64 administra Ubuntu Server y Fedora Server por SSH, y Windows 11 mediante WinRM sobre HTTPS, con Ansible: playbooks declarativos, un rol reutilizable, guardas de autorización previa y validación local sin conexión con los sistemas.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#arquitectura">Explorar arquitectura <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--secondary" href="#documentacion">Consultar documentación</a>
+      </div>
+      <p class="notice"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Escaparate documental e interactivo.</strong> No conectado a sistemas administrados.</span></p>
+    </div>
+    <figure class="hero__visual">
+      <img src="../assets/banner.svg" width="1600" height="480" alt="Esquema conceptual de la cabecera del proyecto: un controlador conectado con tres sistemas administrados.">
+      <figcaption>Esquema conceptual de la cabecera del proyecto. No es una topología de red.</figcaption>
+    </figure>
+  </div>
+  <div class="competencies">
+    <h2 class="competencies__title">Competencias demostradas</h2>
+    <ul class="competencies__list">
+      <li><strong>Administración Linux</strong><span>APT y DNF, Apache, servicios, permisos y respuesta HTTP</span></li>
+      <li><strong>Administración Windows</strong><span><code>ansible.windows</code> sobre WinRM HTTPS y comprobación SHA-256</span></li>
+      <li><strong>Automatización declarativa</strong><span>Estado deseado, rol con handlers y plantilla Jinja2 con escape HTML</span></li>
+      <li><strong>Administración remota</strong><span>SSH y WinRM HTTPS con la identidad del sistema verificada</span></li>
+      <li><strong>Seguridad</strong><span>Guardas de autorización y separación de los datos privados</span></li>
+      <li><strong>Validación automatizada</strong><span>Dos validadores locales en Python, sin conexión remota</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="resultados" aria-labelledby="resultados-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">01</span>Resultados</p>
+    <h2 id="resultados-title">Resultados acreditados, cada uno en su contexto</h2>
+    <p class="section__lead">Cifras de la validación local de la línea base V12, consolidada y certificada en la Parte 93 con el inventario ficticio y sin conexión con los sistemas, y de una regresión funcional histórica anterior. Proceden de contextos distintos y no deben sumarse. «Vn» identifica líneas base internas sucesivas, y «Parte N», etapas de desarrollo.</p>
+  </header>
+  <div class="results">
+    <article class="panel" aria-labelledby="v11-title">
+      <div class="panel__head">
+        <h3 id="v11-title">Línea base V12 · validación local</h3>
+        <p class="badge badge--local"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Local · inventario ficticio · sin conexión</p>
+      </div>
+      <ul class="stats">
+        <li class="stat"><span class="stat__value">49</span><span class="stat__label">archivos profesionales</span><span class="stat__note">Verificados frente al manifiesto</span></li>
+        <li class="stat"><span class="stat__value">156</span><span class="stat__label">controles estáticos satisfactorios</span><span class="stat__note"><code>validate_static.py</code></span></li>
+        <li class="stat"><span class="stat__value">19</span><span class="stat__label">archivos YAML</span><span class="stat__note">Validados por el validador estático</span></li>
+        <li class="stat"><span class="stat__value">18</span><span class="stat__label">comprobaciones locales de Ansible</span><span class="stat__note"><code>validate_ansible.py</code></span></li>
+        <li class="stat"><span class="stat__value">8</span><span class="stat__label">comprobaciones <code>--syntax-check</code></span><span class="stat__note">Una por playbook</span></li>
+        <li class="stat"><span class="stat__value">8</span><span class="stat__label">comprobaciones <code>--list-hosts</code></span><span class="stat__note">Destinos de cada playbook, sin conectar</span></li>
+        <li class="stat"><span class="stat__value">20</span><span class="stat__label">destinos locales válidos</span><span class="stat__note">Enlaces e imágenes del escaparate</span></li>
+        <li class="stat"><span class="stat__value">7</span><span class="stat__label">imágenes SVG</span><span class="stat__note">Coincidentes con el manifiesto</span></li>
+      </ul>
+      <p class="panel__note">Los 156 controles y los 19 YAML forman parte de una de las 18 comprobaciones locales, que incluyen también los 8 <code>--syntax-check</code> y los 8 <code>--list-hosts</code>: estas cifras no se suman entre sí. <a href="#evidencias-b">Ver su composición</a>.</p>
+    </article>
+    <article class="panel panel--history" aria-labelledby="hist-title">
+      <div class="panel__head">
+        <h3 id="hist-title">Regresión funcional histórica</h3>
+        <p class="badge badge--history"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-history"/></svg>Histórica · anterior a V9</p>
+      </div>
+      <p class="stat stat--hero"><span class="stat__value">23</span><span class="stat__label">tareas de verificación satisfactorias</span></p>
+      <ul class="split">
+        <li><span>Ubuntu Server</span><strong>9</strong></li>
+        <li><span>Fedora Server</span><strong>9</strong></li>
+        <li><span>Windows 11</span><strong>5</strong></li>
+      </ul>
+      <p class="panel__note">No se ha repetido sobre las líneas base posteriores, incluida V12, y no se atribuye a ninguna de ellas.</p>
+      <a class="link-arrow" href="#evidencias">Ver las evidencias por contexto <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </article>
+  </div>
+</section>
+
+<section class="section section--alt" id="arquitectura" aria-labelledby="arquitectura-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">02</span>Arquitectura</p>
+    <h2 id="arquitectura-title">Un controlador, tres sistemas administrados</h2>
+    <p class="section__lead">Modelo push: el operador inicia cada operación en el controlador y Ansible se conecta bajo demanda, sin agentes propios permanentes en los destinos. Selecciona un sistema para consultar su protocolo, herramientas, operaciones, verificaciones y límites; la selección no inicia ninguna conexión.</p>
+  </header>
+
+  <div class="topology">
+    <div class="topology__controller">
+      <p class="topology__role">Controlador</p>
+      <p class="topology__name">macOS ARM64</p>
+      <ul class="topology__specs">
+        <li><code>ansible-core 2.20.5</code></li>
+        <li>Python 3.14.4 en un entorno aislado</li>
+        <li><code>pywinrm</code> y <code>ansible.windows</code></li>
+      </ul>
+      <p class="topology__foot">No es un destino gestionado</p>
+    </div>
+    <ul class="topology__targets" aria-label="Sistemas administrados">
+      <li class="topology__row">
+        <span class="topology__link"><span class="topology__proto">SSH</span><span class="topology__detail">host key verificada</span></span>
+        <a class="node" href="#plataforma-ubuntu" data-platform-link="ubuntu"><span class="node__name">Ubuntu Server</span><span class="node__meta">APT · apache2</span></a>
+      </li>
+      <li class="topology__row">
+        <span class="topology__link"><span class="topology__proto">SSH</span><span class="topology__detail">host key verificada</span></span>
+        <a class="node" href="#plataforma-fedora" data-platform-link="fedora"><span class="node__name">Fedora Server</span><span class="node__meta">DNF · httpd</span></a>
+      </li>
+      <li class="topology__row">
+        <span class="topology__link"><span class="topology__proto">WinRM HTTPS</span><span class="topology__detail">puerto 5986 · NTLM</span></span>
+        <a class="node" href="#plataforma-windows" data-platform-link="windows"><span class="node__name">Windows 11</span><span class="node__meta">ansible.windows</span></a>
+      </li>
+    </ul>
+  </div>
+
+  <p class="visually-hidden" id="platform-status" aria-live="polite"></p>
+  <div class="platforms" id="platform-panels">
+    <article class="platform" id="plataforma-ubuntu" data-platform-panel="ubuntu" aria-labelledby="plataforma-ubuntu-title">
+      <div class="platform__head">
+        <h3 id="plataforma-ubuntu-title">Ubuntu Server</h3>
+        <p class="platform__groups">Grupos <code>ubuntu</code> y <code>linux</code></p>
+      </div>
+      <dl class="spec">
+        <div><dt>Protocolo de administración</dt><dd>SSH con verificación obligatoria de la host key y elevación con sudo en los plays Linux.</dd></div>
+        <div><dt>Herramientas</dt><dd><code>ansible.builtin.apt</code>, rol <code>apache</code> con el paquete <code>apache2</code>, plantilla Jinja2 y módulos de consulta como <code>service_facts</code>, <code>stat</code> y <code>uri</code>.</dd></div>
+        <div><dt>Operaciones incluidas</dt><dd><ul>
+          <li>Utilidades base: curl, wget, git, htop, vim y net-tools.</li>
+          <li>Apache: paquete, servicio iniciado y habilitado, y página generada con escape HTML en <code>/var/www/html/index.html</code> (root:root, modo 0644).</li>
+          <li>Reinicio de apache2 mediante handler cuando cambia la página.</li>
+          <li>Actualización general en un playbook de mantenimiento separado, con autorización adicional.</li>
+        </ul></dd></div>
+        <div><dt>Verificaciones acreditadas históricamente</dt><dd>9 tareas satisfactorias de <code>tests/verify_linux.yml</code>, entre ellas la guarda, la distribución, el servicio apache2 activo y habilitado, el propietario y el modo de la página, la respuesta HTTP 200 consultada desde el controlador y el contenido servido.</dd></div>
+        <div><dt>Límites de la automatización</dt><dd><ul>
+          <li>No aprovisiona la máquina ni prepara SSH, cuentas o firewall.</li>
+          <li>La página de demostración se sirve por HTTP, sin TLS.</li>
+          <li>El mantenimiento no formó parte de la regresión histórica.</li>
+        </ul></dd></div>
+      </dl>
+    </article>
+    <article class="platform" id="plataforma-fedora" data-platform-panel="fedora" aria-labelledby="plataforma-fedora-title">
+      <div class="platform__head">
+        <h3 id="plataforma-fedora-title">Fedora Server</h3>
+        <p class="platform__groups">Grupos <code>fedora</code> y <code>linux</code></p>
+      </div>
+      <dl class="spec">
+        <div><dt>Protocolo de administración</dt><dd>SSH con verificación obligatoria de la host key y elevación con sudo en los plays Linux.</dd></div>
+        <div><dt>Herramientas</dt><dd><code>ansible.builtin.dnf</code>, rol <code>apache</code> con el paquete <code>httpd</code>, plantilla Jinja2 y los mismos módulos de consulta que en Ubuntu.</dd></div>
+        <div><dt>Operaciones incluidas</dt><dd><ul>
+          <li>Instalación de htop con DNF.</li>
+          <li>Apache: paquete httpd, servicio iniciado y habilitado, y página generada con escape HTML (root:root, modo 0644).</li>
+          <li>Reinicio de httpd mediante handler cuando cambia la página.</li>
+        </ul></dd></div>
+        <div><dt>Verificaciones acreditadas históricamente</dt><dd>9 tareas satisfactorias de <code>tests/verify_linux.yml</code>, con httpd activo y habilitado. La consulta HTTP falló al principio por el firewall del sistema y se resolvió con un cambio autorizado y limitado, ajeno al código, antes de completar la regresión.</dd></div>
+        <div><dt>Límites de la automatización</dt><dd><ul>
+          <li>Los playbooks no gestionan el firewall ni SELinux.</li>
+          <li>No consta la persistencia de aquel cambio de firewall tras un reinicio real.</li>
+          <li>No incluye un playbook de mantenimiento.</li>
+        </ul></dd></div>
+      </dl>
+    </article>
+    <article class="platform" id="plataforma-windows" data-platform-panel="windows" aria-labelledby="plataforma-windows-title">
+      <div class="platform__head">
+        <h3 id="plataforma-windows-title">Windows 11</h3>
+        <p class="platform__groups">Grupo <code>windows</code></p>
+      </div>
+      <dl class="spec">
+        <div><dt>Protocolo de administración</dt><dd>WinRM sobre HTTPS en el puerto TCP 5986, con autenticación NTLM y validación del certificado; sin elevación (become).</dd></div>
+        <div><dt>Herramientas</dt><dd>Colección <code>ansible.windows</code> 3.5.0 (<code>win_file</code>, <code>win_copy</code> y <code>win_stat</code>) y <code>pywinrm</code> 0.5.0 en el controlador.</dd></div>
+        <div><dt>Operaciones incluidas</dt><dd><ul>
+          <li>Creación de la carpeta <code>C:\Ansible</code>.</li>
+          <li>Escritura de un texto fijo en <code>C:\Ansible\prueba.txt</code>.</li>
+        </ul></dd></div>
+        <div><dt>Verificaciones acreditadas históricamente</dt><dd>5 tareas satisfactorias de <code>tests/verify_windows.yml</code>: la guarda y la consulta y verificación de la carpeta y del archivo, cuyo SHA-256 coincide con el del texto esperado.</dd></div>
+        <div><dt>Límites de la automatización</dt><dd><ul>
+          <li>No configura WinRM, su listener, el certificado ni el firewall.</li>
+          <li>Active Directory, GPO, WSUS y la administración de dominios quedan fuera del alcance.</li>
+          <li>NTLM presenta limitaciones frente a Kerberos.</li>
+        </ul></dd></div>
+      </dl>
+    </article>
+  </div>
+  <p class="note">El proyecto académico comprendía además Ubuntu Desktop y Fedora Desktop. Quedan fuera del alcance de este conjunto y no formaron parte de la regresión histórica.</p>
+</section>
+
+<section class="section" id="diagramas" aria-labelledby="diagramas-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">03</span>Diagramas</p>
+    <h2 id="diagramas-title">Seis diagramas técnicos</h2>
+    <p class="section__lead">Vistas conceptuales renderizadas localmente desde sus fuentes Mermaid: no son planos de red, trazas de Ansible ni capturas de tráfico. <a href="../architecture.md">docs/architecture.md</a> conserva cada fuente con su interpretación y sus límites.</p>
+  </header>
+  <ul class="gallery">
+    <li><figure class="diagram" data-diagram>
+      <img src="../assets/diagrams/01-physical-architecture.svg" width="1168" height="563" loading="lazy" alt="Diagrama de arquitectura física: en el anfitrión macOS ARM64, el controlador Ansible se conecta por SSH con Ubuntu Server y Fedora Server y por WinRM HTTPS con Windows 11, alojados en Parallels Desktop; Ubuntu Desktop y Fedora Desktop quedan fuera del alcance.">
+      <figcaption>
+        <span class="diagram__num">Diagrama 1</span>
+        <h3>Arquitectura física</h3>
+        <p data-diagram-desc>Sitúa el controlador, el hipervisor y los invitados, y separa los tres sistemas administrados de las dos máquinas fuera del alcance.</p>
+        <button type="button" class="btn btn--small" data-diagram-open hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-expand"/></svg>Ampliar</button>
+        <a class="btn btn--small btn--ghost" href="../assets/diagrams/01-physical-architecture.svg">SVG original</a>
+      </figcaption>
+    </figure></li>
+    <li><figure class="diagram" data-diagram>
+      <img src="../assets/diagrams/02-logical-architecture.svg" width="1863" height="1368" loading="lazy" alt="Diagrama de arquitectura lógica: el operador ejecuta los validadores, que analizan las entradas sin conectar, e inicia las operaciones; ansible-core combina entradas y componentes, alcanza Linux por SSH y Windows 11 por WinRM HTTPS y produce una salida revisada y saneada.">
+      <figcaption>
+        <span class="diagram__num">Diagrama 2</span>
+        <h3>Arquitectura lógica</h3>
+        <p data-diagram-desc>Relaciona entradas, motor, componentes reutilizables, validación local, transporte, sistemas administrados y resultados.</p>
+        <button type="button" class="btn btn--small" data-diagram-open hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-expand"/></svg>Ampliar</button>
+        <a class="btn btn--small btn--ghost" href="../assets/diagrams/02-logical-architecture.svg">SVG original</a>
+      </figcaption>
+    </figure></li>
+    <li><figure class="diagram" data-diagram>
+      <img src="../assets/diagrams/03-inventory.svg" width="796" height="463" loading="lazy" alt="Diagrama del inventario de ejemplo: all contiene linux y windows; linux contiene ubuntu y fedora, con ubuntu_server y fedora_server; windows contiene win11; cada archivo de group_vars aporta variables a su grupo.">
+      <figcaption>
+        <span class="diagram__num">Diagrama 3</span>
+        <h3>Inventario de ejemplo</h3>
+        <p data-diagram-desc>Muestra la jerarquía de grupos, los alias ficticios y el archivo de variables de cada grupo.</p>
+        <button type="button" class="btn btn--small" data-diagram-open hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-expand"/></svg>Ampliar</button>
+        <a class="btn btn--small btn--ghost" href="../assets/diagrams/03-inventory.svg">SVG original</a>
+      </figcaption>
+    </figure></li>
+    <li><figure class="diagram" data-diagram>
+      <img src="../assets/diagrams/04-orchestration.svg" width="1716" height="1005" loading="lazy" alt="Diagrama de orquestación: site.yml importa en orden cuatro playbooks y el tercero aplica el rol apache; los plays importados, maintenance.yml y las verificaciones importan primero la guarda authorize.yml; verificar tras configurar es una recomendación.">
+      <figcaption>
+        <span class="diagram__num">Diagrama 4</span>
+        <h3>Orquestación de playbooks</h3>
+        <p data-diagram-desc>Separa las relaciones impuestas por el código de las recomendaciones operativas.</p>
+        <button type="button" class="btn btn--small" data-diagram-open hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-expand"/></svg>Ampliar</button>
+        <a class="btn btn--small btn--ghost" href="../assets/diagrams/04-orchestration.svg">SVG original</a>
+      </figcaption>
+    </figure></li>
+    <li><figure class="diagram" data-diagram>
+      <img src="../assets/diagrams/05-execution-sequence.svg" width="1272" height="1655" loading="lazy" alt="Diagrama de secuencia de una operación Linux: validación local, autorización y ejecución; la guarda detiene la operación sin habilitación o da paso a SSH, facts, tareas y handler ante cambios; la verificación separada repite la guarda.">
+      <figcaption>
+        <span class="diagram__num">Diagrama 5</span>
+        <h3>Secuencia de una operación Linux</h3>
+        <p data-diagram-desc>Recorre, para un sistema Linux, la secuencia desde la validación local hasta las evidencias, incluido el rechazo sin autorización.</p>
+        <button type="button" class="btn btn--small" data-diagram-open hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-expand"/></svg>Ampliar</button>
+        <a class="btn btn--small btn--ghost" href="../assets/diagrams/05-execution-sequence.svg">SVG original</a>
+      </figcaption>
+    </figure></li>
+    <li><figure class="diagram" data-diagram>
+      <img src="../assets/diagrams/06-trust-boundaries.svg" width="1122" height="1460" loading="lazy" alt="Diagrama de límites de confianza con cinco zonas: conjunto publicable, entorno privado del operador, controlador, sistemas administrados y evidencias; los registros solo pasan a la documentación tras saneamiento y la publicación exige auditoría y autorización.">
+      <figcaption>
+        <span class="diagram__num">Diagrama 6</span>
+        <h3>Límites de confianza</h3>
+        <p data-diagram-desc>Delimita las zonas de confianza y sus relaciones autorizadas: la salida solo llega al conjunto publicable como evidencia saneada. Representa la fase previa a la publicación.</p>
+        <button type="button" class="btn btn--small" data-diagram-open hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-expand"/></svg>Ampliar</button>
+        <a class="btn btn--small btn--ghost" href="../assets/diagrams/06-trust-boundaries.svg">SVG original</a>
+      </figcaption>
+    </figure></li>
+  </ul>
+  <p class="note">Los diagramas se renderizaron localmente; su representación en GitHub u otras plataformas no se ha comprobado.</p>
+</section>
+
+<dialog class="viewer" id="diagram-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-desc">
+  <div class="viewer__bar">
+    <h2 class="viewer__title" id="viewer-title">Diagrama</h2>
+    <div class="viewer__actions">
+      <button type="button" class="btn btn--small btn--ghost" aria-pressed="false" data-viewer-size>Tamaño original</button>
+      <a class="btn btn--small btn--ghost" id="viewer-link" href="../assets/diagrams/01-physical-architecture.svg">SVG original</a>
+      <button type="button" class="btn btn--small" data-viewer-close autofocus><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-close"/></svg>Cerrar</button>
+    </div>
+  </div>
+  <p class="viewer__desc" id="viewer-desc"></p>
+  <div class="viewer__canvas" tabindex="0" role="region" aria-label="Diagrama ampliado, área desplazable">
+    <img id="viewer-img" src="../assets/diagrams/01-physical-architecture.svg" width="1168" height="563" loading="lazy" alt="">
+  </div>
+</dialog>
+
+<section class="section section--alt" id="playbooks" aria-labelledby="playbooks-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">04</span>Playbooks</p>
+    <h2 id="playbooks-title">Explorador de playbooks</h2>
+    <p class="section__lead">Los ocho playbooks del proyecto, clasificados por plataforma y por función. Las categorías no son excluyentes: <code>site.yml</code> orquesta operaciones Linux y Windows. Todos los plays propios importan primero la guarda <code>playbooks/tasks/authorize.yml</code>. Esta página no ejecuta ningún playbook.</p>
+  </header>
+  <div class="explorer">
+    <div class="explorer__toolbar" data-explorer-toolbar hidden>
+      <div class="filters" role="group" aria-label="Filtrar playbooks por categoría">
+        <button type="button" class="filter" data-filter="todos">Todos</button>
+        <button type="button" class="filter" data-filter="linux">Linux</button>
+        <button type="button" class="filter" data-filter="windows">Windows</button>
+        <button type="button" class="filter" data-filter="orquestacion">Orquestación</button>
+        <button type="button" class="filter" data-filter="mantenimiento">Mantenimiento</button>
+        <button type="button" class="filter" data-filter="verificacion">Verificación</button>
+      </div>
+      <p class="explorer__count" id="playbook-count" aria-live="polite"></p>
+    </div>
+    <ul class="playbooks" id="playbook-list">
+      <li class="playbook" data-tags="linux">
+        <div class="playbook__head"><h3 class="playbook__name"><code><span>playbooks/</span><wbr>primer_playbook.yml</code></h3><p class="tag">Configuración</p></div>
+        <dl class="playbook__facts">
+          <div><dt>Destino</dt><dd><code>ubuntu</code> · Ubuntu Server</dd></div>
+          <div><dt>Finalidad</dt><dd>Instalar utilidades base con APT.</dd></div>
+          <div><dt>Alcance técnico</dt><dd>Facts tras la guarda y aserción de Ubuntu; renueva la caché APT solo si supera 3600 s e instala curl, wget, git, htop, vim y net-tools.</dd></div>
+          <div><dt>Relación</dt><dd>Primer import de <code>site.yml</code>.</dd></div>
+        </dl>
+        <ul class="playbook__cats" aria-label="Categorías"><li>Linux</li></ul>
+      </li>
+      <li class="playbook" data-tags="linux">
+        <div class="playbook__head"><h3 class="playbook__name"><code><span>playbooks/</span><wbr>playbook_multiplataforma.yaml</code></h3><p class="tag">Configuración</p></div>
+        <dl class="playbook__facts">
+          <div><dt>Destino</dt><dd><code>linux</code> · Ubuntu Server y Fedora Server</dd></div>
+          <div><dt>Finalidad</dt><dd>Instalar htop en las dos distribuciones.</dd></div>
+          <div><dt>Alcance técnico</dt><dd>Aserción de distribución contemplada; <code>apt</code> en Ubuntu y <code>dnf</code> en Fedora según los facts.</dd></div>
+          <div><dt>Relación</dt><dd>Segundo import de <code>site.yml</code>.</dd></div>
+        </dl>
+        <ul class="playbook__cats" aria-label="Categorías"><li>Linux</li></ul>
+      </li>
+      <li class="playbook" data-tags="linux">
+        <div class="playbook__head"><h3 class="playbook__name"><code><span>playbooks/</span><wbr>playbook_con_rol.yaml</code></h3><p class="tag">Configuración</p></div>
+        <dl class="playbook__facts">
+          <div><dt>Destino</dt><dd><code>linux</code> · Ubuntu Server y Fedora Server</dd></div>
+          <div><dt>Finalidad</dt><dd>Configurar Apache mediante el rol <code>apache</code>.</dd></div>
+          <div><dt>Alcance técnico</dt><dd>Paquete apache2 o httpd, servicio iniciado y habilitado, página Jinja2 con escape HTML y handler de reinicio.</dd></div>
+          <div><dt>Relación</dt><dd>Aplica <code>roles/apache</code>; tercer import de <code>site.yml</code>; <code>tests/verify_linux.yml</code> comprueba su resultado.</dd></div>
+        </dl>
+        <ul class="playbook__cats" aria-label="Categorías"><li>Linux</li></ul>
+      </li>
+      <li class="playbook" data-tags="windows">
+        <div class="playbook__head"><h3 class="playbook__name"><code><span>playbooks/</span><wbr>windows_setup.yml</code></h3><p class="tag">Configuración</p></div>
+        <dl class="playbook__facts">
+          <div><dt>Destino</dt><dd><code>windows</code> · Windows 11</dd></div>
+          <div><dt>Finalidad</dt><dd>Configuración básica de Windows con <code>ansible.windows</code>.</dd></div>
+          <div><dt>Alcance técnico</dt><dd><code>win_file</code> crea <code>C:\Ansible</code> y <code>win_copy</code> escribe un texto fijo en <code>prueba.txt</code>; sin become.</dd></div>
+          <div><dt>Relación</dt><dd>Cuarto import de <code>site.yml</code>; <code>tests/verify_windows.yml</code> comprueba su resultado.</dd></div>
+        </dl>
+        <ul class="playbook__cats" aria-label="Categorías"><li>Windows</li></ul>
+      </li>
+      <li class="playbook" data-tags="orquestacion linux windows">
+        <div class="playbook__head"><h3 class="playbook__name"><code><span>playbooks/</span><wbr>site.yml</code></h3><p class="tag tag--accent">Orquestación</p></div>
+        <dl class="playbook__facts">
+          <div><dt>Destino</dt><dd><code>ubuntu</code>, <code>linux</code>, <code>linux</code> y <code>windows</code></dd></div>
+          <div><dt>Finalidad</dt><dd>Orquestar la configuración Linux y Windows.</dd></div>
+          <div><dt>Alcance técnico</dt><dd>Sin plays propios: importa en orden los cuatro playbooks de configuración, que conservan sus destinos, su guarda y su elevación.</dd></div>
+          <div><dt>Relación</dt><dd>Excluye <code>maintenance.yml</code> y las verificaciones.</dd></div>
+        </dl>
+        <ul class="playbook__cats" aria-label="Categorías"><li>Orquestación</li><li>Linux</li><li>Windows</li></ul>
+      </li>
+      <li class="playbook" data-tags="mantenimiento linux">
+        <div class="playbook__head"><h3 class="playbook__name"><code><span>playbooks/</span><wbr>maintenance.yml</code></h3><p class="tag tag--accent">Mantenimiento</p></div>
+        <dl class="playbook__facts">
+          <div><dt>Destino</dt><dd><code>ubuntu</code> · Ubuntu Server</dd></div>
+          <div><dt>Finalidad</dt><dd>Actualización general de paquetes de Ubuntu.</dd></div>
+          <div><dt>Alcance técnico</dt><dd>Exige <code>lab_maintenance_authorized</code> además de la guarda general; renueva siempre la caché APT y aplica <code>upgrade: dist</code>, sin reiniciar.</dd></div>
+          <div><dt>Relación</dt><dd>Fuera de <code>site.yml</code> y de toda ejecución general; requiere un plan de recuperación que el código no comprueba.</dd></div>
+        </dl>
+        <ul class="playbook__cats" aria-label="Categorías"><li>Mantenimiento</li><li>Linux</li></ul>
+      </li>
+      <li class="playbook" data-tags="verificacion linux">
+        <div class="playbook__head"><h3 class="playbook__name"><code><span>tests/</span><wbr>verify_linux.yml</code></h3><p class="tag tag--accent">Verificación</p></div>
+        <dl class="playbook__facts">
+          <div><dt>Destino</dt><dd><code>linux</code> · Ubuntu Server y Fedora Server</dd></div>
+          <div><dt>Finalidad</dt><dd>Verificar Apache sin cambiar la configuración.</dd></div>
+          <div><dt>Alcance técnico</dt><dd>9 tareas de consulta: servicio activo y habilitado, propietario y modo de la página, HTTP 200 desde el controlador y contenido servido.</dd></div>
+          <div><dt>Relación</dt><dd>Comprueba el resultado de <code>playbook_con_rol.yaml</code> y requiere la misma autorización. Histórico: 9 tareas en Ubuntu Server y 9 en Fedora Server.</dd></div>
+        </dl>
+        <ul class="playbook__cats" aria-label="Categorías"><li>Verificación</li><li>Linux</li></ul>
+      </li>
+      <li class="playbook" data-tags="verificacion windows">
+        <div class="playbook__head"><h3 class="playbook__name"><code><span>tests/</span><wbr>verify_windows.yml</code></h3><p class="tag tag--accent">Verificación</p></div>
+        <dl class="playbook__facts">
+          <div><dt>Destino</dt><dd><code>windows</code> · Windows 11</dd></div>
+          <div><dt>Finalidad</dt><dd>Verificar la carpeta y el archivo de prueba.</dd></div>
+          <div><dt>Alcance técnico</dt><dd>5 tareas: existencia de <code>C:\Ansible</code> y del archivo, y comparación de su SHA-256 con el del texto esperado.</dd></div>
+          <div><dt>Relación</dt><dd>Comprueba el resultado de <code>windows_setup.yml</code>. Histórico: 5 tareas en Windows 11.</dd></div>
+        </dl>
+        <ul class="playbook__cats" aria-label="Categorías"><li>Verificación</li><li>Windows</li></ul>
+      </li>
+    </ul>
+    <p class="explorer__empty" id="playbook-empty" hidden><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg>Ningún playbook coincide con el filtro seleccionado.</p>
+  </div>
+</section>
+
+<section class="section" id="flujo" aria-labelledby="flujo-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">05</span>Flujo</p>
+    <h2 id="flujo-title">De la preparación a la evidencia</h2>
+    <p class="section__lead">Recorrido conceptual en siete etapas. No es una ejecución real ni reproduce registros: cada etapa indica si corresponde al código del proyecto, al operador o a ambos.</p>
+  </header>
+  <div class="flow">
+    <div class="flow__nav" data-flow-nav hidden></div>
+    <div class="flow__body">
+      <ol class="flow__panels" id="flow-panels">
+        <li class="stage" id="etapa-1" data-stage>
+          <p class="stage__index">Etapa 1 de 7</p>
+          <h3>Preparación</h3>
+          <p class="owners"><span class="owner owner--operator">Operador</span></p>
+          <p>En el controlador, un entorno Python aislado con las versiones fijadas y la colección <code>ansible.windows</code>. En los destinos, servicios preparados manualmente: SSH con huellas verificadas, cuentas autorizadas y sudo en Linux; listener WinRM HTTPS con certificado de confianza en Windows; firewall limitado a los accesos necesarios.</p>
+          <p class="stage__limit">El código no aprovisiona las máquinas virtuales ni prepara su acceso remoto.</p>
+        </li>
+        <li class="stage" id="etapa-2" data-stage>
+          <p class="stage__index">Etapa 2 de 7</p>
+          <h3>Selección de inventario y destinos</h3>
+          <p class="owners"><span class="owner owner--operator">Operador</span></p>
+          <p><code>ansible.cfg</code> selecciona por defecto el inventario de ejemplo, con direcciones TEST-NET y el dominio reservado <code>.example</code>: sin un inventario explícito solo existen destinos ficticios. Una operación real exige seleccionar el inventario privado, gestionado fuera de este conjunto, y conviene acotar los destinos por grupo o alias.</p>
+        </li>
+        <li class="stage" id="etapa-3" data-stage>
+          <p class="stage__index">Etapa 3 de 7</p>
+          <h3>Validación local</h3>
+          <p class="owners"><span class="owner owner--operator">Operador</span><span class="owner owner--code">Código</span></p>
+          <p><code>validate_static.py</code> analiza los archivos sin crear procesos ni usar la red. <code>validate_ansible.py</code> ejecuta <code>--syntax-check</code> y <code>--list-hosts</code> de los ocho playbooks con el inventario de ejemplo. Ninguno conecta con los sistemas ni demuestra el funcionamiento remoto.</p>
+          <p class="stage__limit">El operador los ejecuta manualmente: ningún playbook los exige como requisito y el proyecto no dispone de integración continua.</p>
+        </li>
+        <li class="stage" id="etapa-4" data-stage>
+          <p class="stage__index">Etapa 4 de 7</p>
+          <h3>Autorización preventiva</h3>
+          <p class="owners"><span class="owner owner--operator">Operador</span><span class="owner owner--code">Código</span></p>
+          <p>El propietario autoriza cada operación y su alcance, fuera del código. Después, cada play importa primero <code>playbooks/tasks/authorize.yml</code>, que exige <code>lab_execution_authorized=true</code> (falsa por defecto) y rechaza localhost y las conexiones locales. <code>maintenance.yml</code> exige además <code>lab_maintenance_authorized=true</code>.</p>
+          <p class="stage__limit">Las guardas reducen el riesgo de ejecuciones accidentales, pero no son una frontera absoluta de seguridad: no autentican a quien autoriza y pueden eludirse omitiendo tareas, con comandos ad hoc, con otros playbooks o modificando el código.</p>
+        </li>
+        <li class="stage" id="etapa-5" data-stage>
+          <p class="stage__index">Etapa 5 de 7</p>
+          <h3>Aplicación de tareas</h3>
+          <p class="owners"><span class="owner owner--code">Código</span></p>
+          <p>Tras la guarda, los plays Linux recopilan facts y los módulos declaran el estado deseado: <code>apt</code> o <code>dnf</code>, <code>service</code>, <code>template</code>, <code>win_file</code> y <code>win_copy</code>. Los handlers solo se ejecutan si una tarea notificó un cambio.</p>
+          <p class="stage__limit">La idempotencia universal no está demostrada: el conjunto no contiene una prueba de aplicación repetida.</p>
+        </li>
+        <li class="stage" id="etapa-6" data-stage>
+          <p class="stage__index">Etapa 6 de 7</p>
+          <h3>Verificación funcional</h3>
+          <p class="owners"><span class="owner owner--operator">Operador</span><span class="owner owner--code">Código</span></p>
+          <p><code>tests/verify_linux.yml</code> y <code>tests/verify_windows.yml</code> consultan el estado resultante sin modificar la configuración: servicio, permisos y HTTP en Linux; carpeta, archivo y SHA-256 en Windows. También conectan con los sistemas y requieren la misma autorización.</p>
+          <p class="stage__limit">Verificar después de configurar es una recomendación operativa, no una relación impuesta por el código.</p>
+        </li>
+        <li class="stage" id="etapa-7" data-stage>
+          <p class="stage__index">Etapa 7 de 7</p>
+          <h3>Revisión y saneamiento de evidencias</h3>
+          <p class="owners"><span class="owner owner--operator">Operador</span></p>
+          <p>La salida se revisa y se sanea antes de conservarse como evidencia: sin direcciones operativas, nombres reales, credenciales ni rutas personales. Los registros detallados se conservan de forma privada, y el conjunto solo incluye resúmenes saneados en <code>docs/evidence/</code>.</p>
+        </li>
+      </ol>
+      <div class="flow__pager" data-flow-pager hidden>
+        <button type="button" class="btn btn--small btn--ghost" data-flow-prev>Etapa anterior</button>
+        <button type="button" class="btn btn--small btn--ghost" data-flow-next>Etapa siguiente</button>
+      </div>
+      <p class="visually-hidden" id="flow-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="seguridad" aria-labelledby="seguridad-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">06</span>Seguridad</p>
+    <h2 id="seguridad-title">Seguridad y modelo de confianza</h2>
+    <p class="section__lead">Los controles reducen el riesgo de ejecuciones accidentales, de conexiones con sistemas suplantados y de exposición de datos privados. Nada de ello equivale a una auditoría externa ni a una certificación, ni demuestra la ausencia de vulnerabilidades.</p>
+  </header>
+  <div class="trust">
+    <article class="trust__col trust__col--done" aria-labelledby="sec-impl-title">
+      <h3 id="sec-impl-title"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg>Implementado</h3>
+      <p class="trust__intro">En la configuración, los playbooks o los validadores.</p>
+      <ul class="trust__list">
+        <li><strong>Verificación de host keys SSH</strong><span><code>ansible.cfg</code> la mantiene activa; las huellas deben confirmarse por un canal independiente.</span></li>
+        <li><strong>WinRM sobre HTTPS</strong><span>Puerto 5986, definido en las variables del grupo <code>windows</code>.</span></li>
+        <li><strong>Validación del certificado</strong><span>La conexión WinRM exige un certificado válido para el destino.</span></li>
+        <li><strong>NTLM</strong><span>Autenticación elegida dentro del alcance del laboratorio, sin dominio.</span></li>
+        <li><strong>Guarda <code>lab_execution_authorized</code></strong><span>Falsa por defecto; rechaza también localhost y las conexiones locales.</span></li>
+        <li><strong>Guarda <code>lab_maintenance_authorized</code></strong><span>Condición adicional y exclusiva de <code>maintenance.yml</code>.</span></li>
+        <li><strong>Mantenimiento fuera de <code>site.yml</code></strong><span>Separación que comprueba el validador estático.</span></li>
+        <li><strong>Separación de inventarios</strong><span>Inventario de ejemplo ficticio; el privado se gestiona fuera del conjunto.</span></li>
+        <li><strong>Exclusiones Git</strong><span><code>.gitignore</code> excluye el inventario privado, claves, certificados, archivos de Vault, registros y copias temporales. Complementa una lista explícita de archivos y no garantiza la confidencialidad: no protege archivos ya indexados ni limpia el historial.</span></li>
+        <li><strong>Validación local sin conexión remota</strong><span>Inventario ficticio, sin ejecutar tareas ni contactar con los sistemas.</span></li>
+      </ul>
+    </article>
+    <article class="trust__col trust__col--doc" aria-labelledby="sec-doc-title">
+      <h3 id="sec-doc-title"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-book"/></svg>Recomendado y documentado</h3>
+      <p class="trust__intro">Procedimientos descritos, no automatizados.</p>
+      <ul class="trust__list">
+        <li><strong>Ansible Vault</strong><span>Mecanismo documentado para cifrar, en el inventario privado, las variables que deban conservarse, con su contraseña fuera del proyecto. No cifra automáticamente ningún archivo.</span></li>
+        <li><strong>Credenciales interactivas</strong><span>Contraseña de sudo y credencial WinRM solicitadas al ejecutar.</span></li>
+        <li><strong>Firewall mínimo</strong><span>SSH y HTTP desde el controlador en Linux; 5986 solo desde la red de administración, sin exponer WinRM a Internet.</span></li>
+        <li><strong>Privilegios acotados</strong><span>Sin reglas NOPASSWD amplias y con una cuenta de automatización limitada.</span></li>
+        <li><strong>Mantenimiento con recuperación</strong><span>Plan de recuperación aprobado antes de actualizar paquetes.</span></li>
+        <li><strong>Revisión previa a publicar</strong><span>Auditoría de secretos, del índice y del historial Git, coherencia de la licencia y autorización explícita.</span></li>
+      </ul>
+    </article>
+    <article class="trust__col trust__col--risk" aria-labelledby="sec-risk-title">
+      <h3 id="sec-risk-title"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-alert"/></svg>Riesgos pendientes</h3>
+      <p class="trust__intro">Abiertos y reconocidos en la documentación.</p>
+      <ul class="trust__list">
+        <li><strong>Credenciales históricas</strong><span>Exclusivas del laboratorio y conservadas fuera del conjunto; su rotación no está acreditada: deben rotarse antes de reutilizar, reactivar o exponer los sistemas.</span></li>
+        <li><strong>Repositorio Git</strong><span>Su índice y su historial requieren una auditoría propia antes de publicar.</span></li>
+        <li><strong>Guardas eludibles</strong><span>Por quien controla la ejecución o el código.</span></li>
+        <li><strong>NTLM y HTTP</strong><span>NTLM con limitaciones frente a Kerberos; la página de demostración usa HTTP y muestra el hostname y la distribución.</span></li>
+        <li><strong>Dependencias y certificados</strong><span>Sin auditoría de vulnerabilidades ni integración continua; vigencia de los certificados no gestionada.</span></li>
+        <li><strong>Auditoría de secretos</strong><span>Heurística, no exhaustiva.</span></li>
+      </ul>
+    </article>
+  </div>
+  <p class="note">Este escaparate aplica una política de seguridad de contenidos restrictiva mediante una etiqueta meta, sin scripts ni recursos externos, peticiones de red, cookies ni almacenamiento. No constituye una certificación: las cabeceras HTTP de un eventual alojamiento deberán revisarse por separado. Detalle completo en <a href="../security.md">docs/security.md</a>.</p>
+</section>
+
+<section class="section" id="evidencias" aria-labelledby="evidencias-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">07</span>Evidencias</p>
+    <h2 id="evidencias-title">Evidencias y validaciones por contexto</h2>
+    <p class="section__lead">Tres contextos que no deben combinarse como si correspondieran a un mismo momento: lo comprobado históricamente sobre los sistemas, lo acreditado localmente sobre V12 y lo que sigue pendiente.</p>
+  </header>
+  <div class="evidence">
+    <article class="evidence__card" aria-labelledby="ev-a-title">
+      <p class="evidence__key">A</p>
+      <h3 id="ev-a-title">Regresión funcional histórica</h3>
+      <p class="badge badge--history"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-history"/></svg>Partes 76 y 77 · anterior a V9</p>
+      <ul class="bars">
+        <li><span class="bars__label">Ubuntu Server</span><span class="bars__track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span><span class="bars__value">9 tareas</span></li>
+        <li><span class="bars__label">Fedora Server</span><span class="bars__track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span><span class="bars__value">9 tareas</span></li>
+        <li><span class="bars__label">Windows 11</span><span class="bars__track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="bars__value">5 tareas</span></li>
+      </ul>
+      <p class="evidence__total"><strong>23</strong> tareas de verificación satisfactorias, sin fallos, destinos inaccesibles ni cambios.</p>
+      <p>Cada bloque representa una tarea. Se comprobó el estado resultante de sistemas ya preparados: no equivale a un aprovisionamiento desde cero ni demuestra la idempotencia universal. No se ha repetido sobre las líneas base posteriores, incluida V12.</p>
+    </article>
+    <article class="evidence__card" id="evidencias-b" aria-labelledby="ev-b-title">
+      <p class="evidence__key">B</p>
+      <h3 id="ev-b-title">Validación local acreditada de V12</h3>
+      <p class="badge badge--local"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Local · sin conexión</p>
+      <figure class="composition" aria-labelledby="composition-caption">
+        <figcaption id="composition-caption"><strong>18 comprobaciones locales.</strong> Los 156 controles y los 19 YAML pertenecen a la primera; ninguna cifra se suma a las demás.</figcaption>
+        <ul class="composition__rows">
+          <li><span class="units" aria-hidden="true"><span></span></span><span><strong>1</strong> validador estático: <strong>156</strong> controles y <strong>19</strong> YAML</span></li>
+          <li><span class="units" aria-hidden="true"><span></span></span><span><strong>1</strong> versión de Ansible</span></li>
+          <li><span class="units" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span><span><strong>8</strong> <code>--syntax-check</code></span></li>
+          <li><span class="units" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span><span><strong>8</strong> <code>--list-hosts</code></span></li>
+        </ul>
+      </figure>
+      <p>Con el inventario ficticio: sin ejecutar tareas ni conectar con los sistemas. Cada bloque representa una comprobación. <a href="../evidence/README.md">docs/evidence/README.md</a> conserva resúmenes saneados de validaciones anteriores.</p>
+    </article>
+    <article class="evidence__card evidence__card--pending" aria-labelledby="ev-c-title">
+      <p class="evidence__key">C</p>
+      <h3 id="ev-c-title">Pendiente o fuera de alcance</h3>
+      <p class="badge badge--pending"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-pending"/></svg>No acreditado</p>
+      <ul class="pending">
+        <li>Regresión funcional remota de las nuevas líneas base.</li>
+        <li>Aprovisionamiento integral de los sistemas desde cero.</li>
+        <li>Idempotencia universal mediante aplicación repetida.</li>
+        <li>Auditoría completa de vulnerabilidades.</li>
+        <li>Rotación de las credenciales históricas antes de reutilizar, reactivar o exponer los sistemas; auditoría del índice y del historial Git antes de publicar.</li>
+        <li>Persistencia del cambio de firewall de Fedora tras un reinicio real.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="section section--alt" id="reproducibilidad" aria-labelledby="reproducibilidad-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">08</span>Reproducibilidad</p>
+    <h2 id="reproducibilidad-title">Un entorno acreditado, no universal</h2>
+    <p class="section__lead">Versiones fijadas y referencias SHA-256 permiten reconstruir el entorno del controlador. La reconstrucción histórica estricta solo se ha comprobado en macOS ARM64.</p>
+  </header>
+  <div class="repro">
+    <div class="table-wrap">
+      <table class="spec-table">
+        <caption>Entorno acreditado del controlador</caption>
+        <thead><tr><th scope="col">Componente</th><th scope="col">Versión</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sistema y arquitectura</th><td><code>macOS ARM64</code></td></tr>
+          <tr><th scope="row">Python</th><td><code>3.14.4</code></td></tr>
+          <tr><th scope="row">ansible-core</th><td><code>2.20.5</code></td></tr>
+          <tr><th scope="row">pywinrm</th><td><code>0.5.0</code></td></tr>
+          <tr><th scope="row">PyYAML</th><td><code>6.0.3</code></td></tr>
+          <tr><th scope="row">Jinja2</th><td><code>3.1.6</code></td></tr>
+          <tr><th scope="row">ansible.windows</th><td><code>3.5.0</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="deps">
+      <h3>4 dependencias directas, 18 en la referencia completa</h3>
+      <p><code>requirements.txt</code> fija solo las cuatro dependencias directas, y las transitivas pueden variar entre instalaciones. La referencia completa de <code>docs/setup.md</code> fija 18 paquetes con su SHA-256: los artefactos seleccionados para macOS ARM64 con Python 3.14.4, no un bloqueo universal.</p>
+      <ul class="chips" aria-label="4 dependencias directas">
+        <li class="chip chip--direct">ansible-core</li><li class="chip chip--direct">jinja2</li><li class="chip chip--direct">pywinrm</li><li class="chip chip--direct">pyyaml</li>
+      </ul>
+      <ul class="chips" aria-label="14 dependencias transitivas">
+        <li class="chip">certifi</li><li class="chip">cffi</li><li class="chip">charset-normalizer</li><li class="chip">cryptography</li><li class="chip">idna</li><li class="chip">markupsafe</li><li class="chip">packaging</li><li class="chip">pycparser</li><li class="chip">pyspnego</li><li class="chip">requests</li><li class="chip">requests-ntlm</li><li class="chip">resolvelib</li><li class="chip">urllib3</li><li class="chip">xmltodict</li>
+      </ul>
+      <p class="deps__legend"><span class="chip chip--direct">4 directas</span> <span class="chip">14 transitivas</span></p>
+      <p>Históricamente, un entorno nuevo se reconstruyó sin índices de paquetes desde 18 artefactos verificados por hash, y se comprobaron criptográficamente los 608 archivos declarados de <code>ansible.windows</code> 3.5.0. No se afirma la compatibilidad con otros sistemas, arquitecturas o versiones de Python.</p>
+      <p class="note">Mermaid CLI, Mermaid, Node.js, Puppeteer y Chrome solo se usaron para renderizar los diagramas: no son dependencias operativas del laboratorio. Procedimientos y límites en <a href="../setup.md">docs/setup.md</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="documentacion" aria-labelledby="documentacion-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">09</span>Documentación</p>
+    <h2 id="documentacion-title">Documentación técnica del proyecto</h2>
+    <p class="section__lead">Enlaces relativos a los documentos Markdown del proyecto. Su representación depende del entorno desde el que se consulten: un visor de Markdown los formatea, mientras que un servidor estático puede mostrarlos como texto plano. Los enlaces no dependen de ninguna URL pública.</p>
+  </header>
+  <ul class="docs">
+    <li class="doc"><h3><a href="../../README.md">Presentación general</a></h3><p class="doc__path"><code>README.md</code></p><p>Visión de conjunto, resultados por contexto, playbooks, inicio seguro y limitaciones.</p></li>
+    <li class="doc"><h3><a href="../architecture.md">Arquitectura y diagramas</a></h3><p class="doc__path"><code>docs/architecture.md</code></p><p>Componentes, transportes, orquestación, límites de confianza y los seis diagramas con su fuente Mermaid.</p></li>
+    <li class="doc"><h3><a href="../setup.md">Instalación y reproducibilidad</a></h3><p class="doc__path"><code>docs/setup.md</code></p><p>Requisitos, modos de instalación, referencia de 18 paquetes con SHA-256 y preparación de los sistemas.</p></li>
+    <li class="doc"><h3><a href="../testing.md">Pruebas y validación</a></h3><p class="doc__path"><code>docs/testing.md</code></p><p>Validadores, matriz de playbooks, regresión funcional, idempotencia y criterios de aceptación.</p></li>
+    <li class="doc"><h3><a href="../security.md">Seguridad</a></h3><p class="doc__path"><code>docs/security.md</code></p><p>Modelo de confianza, credenciales, identidades, guardas, exclusiones Git y riesgos pendientes.</p></li>
+    <li class="doc"><h3><a href="../troubleshooting.md">Diagnóstico y recuperación</a></h3><p class="doc__path"><code>docs/troubleshooting.md</code></p><p>Manual para distinguir fallos locales, de transporte o de estado remoto, conservar evidencias y recuperar el servicio.</p></li>
+    <li class="doc"><h3><a href="../decisions.md">Decisiones</a></h3><p class="doc__path"><code>docs/decisions.md</code></p><p>Cambios controlados de la fase de profesionalización y su motivo.</p></li>
+    <li class="doc"><h3><a href="../publication.md">Preparación para publicación</a></h3><p class="doc__path"><code>docs/publication.md</code></p><p>Estado de referencia, comprobaciones previas, evidencias pendientes y descripción breve.</p></li>
+    <li class="doc"><h3><a href="../evidence/README.md">Índice de evidencias</a></h3><p class="doc__path"><code>docs/evidence/README.md</code></p><p>Procedencia, interpretación y límites de los resúmenes saneados.</p></li>
+    <li class="doc"><h3><a href="../../roles/apache/README.md">Rol apache</a></h3><p class="doc__path"><code>roles/apache/README.md</code></p><p>Requisitos, variables, comportamiento y validación del rol.</p></li>
+  </ul>
+</section>
+
+<section class="section section--alt" id="limitaciones" aria-labelledby="limitaciones-title">
+  <header class="section__header">
+    <p class="eyebrow"><span class="eyebrow__index">10</span>Limitaciones</p>
+    <h2 id="limitaciones-title">Lo que este proyecto no acredita</h2>
+    <p class="section__lead">La ausencia de evidencias de una operación no demuestra que no se haya realizado; solo indica que este conjunto no la acredita.</p>
+  </header>
+  <ul class="limits">
+    <li>Es un proyecto académico-profesional derivado de un TFG, no una infraestructura de producción.</li>
+    <li>No está conectado a las máquinas virtuales.</li>
+    <li>No proporciona monitorización en tiempo real: las cifras son resultados registrados, no estados actuales.</li>
+    <li>No ejecuta operaciones de administración.</li>
+    <li>No acredita un aprovisionamiento integral desde cero.</li>
+    <li>No demuestra la idempotencia universal.</li>
+    <li>No demuestra la ausencia de vulnerabilidades.</li>
+    <li>La regresión funcional histórica no se ha repetido sobre las líneas base posteriores, incluida V12.</li>
+    <li>La reconstrucción estricta del entorno solo se ha comprobado en macOS ARM64.</li>
+    <li>No acredita la rotación de las credenciales históricas ni el estado del índice y del historial de ningún repositorio Git.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <p class="site-footer__brand">Ansible Multiplatform Lab</p>
+      <p>Escaparate estático derivado del Trabajo de Fin de Grado de ASIR de Jesús Cantos López. Presenta resultados de la validación local de la línea base V12 y de una regresión funcional histórica, identificados por contexto.</p>
+    </div>
+    <ul class="site-footer__facts">
+      <li>Sin conexiones salientes, cookies, almacenamiento local ni telemetría.</li>
+      <li>HTML, CSS y JavaScript nativos, sin dependencias ni compilación.</li>
+      <li>© 2026 Jesús Cantos López. Licencia MIT: consulta <a href="../../LICENSE.md">LICENSE.md</a>.</li>
+      <li><a href="#inicio">Volver al inicio</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

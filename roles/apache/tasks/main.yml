@@ -1,0 +1,53 @@
+---
+- name: Validar las distribuciones contempladas por el rol
+  ansible.builtin.assert:
+    that: ansible_facts['distribution'] in ['Ubuntu', 'Fedora']
+    fail_msg: El rol Apache contempla únicamente Ubuntu y Fedora.
+
+- name: Instalar Apache en Ubuntu
+  ansible.builtin.apt:
+    name: apache2
+    state: present
+    update_cache: true
+    cache_valid_time: "{{ apache_cache_valid_time }}"
+  when: ansible_facts['distribution'] == 'Ubuntu'
+
+- name: Instalar Apache en Fedora
+  ansible.builtin.dnf:
+    name: httpd
+    state: present
+  when: ansible_facts['distribution'] == 'Fedora'
+
+- name: Iniciar Apache Ubuntu
+  ansible.builtin.service:
+    name: apache2
+    state: started
+    enabled: true
+  when: ansible_facts['distribution'] == 'Ubuntu'
+
+- name: Iniciar Apache Fedora
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: true
+  when: ansible_facts['distribution'] == 'Fedora'
+
+- name: Copiar página web Ubuntu
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reiniciar Apache Ubuntu
+  when: ansible_facts['distribution'] == 'Ubuntu'
+
+- name: Copiar página web Fedora
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reiniciar Apache Fedora
+  when: ansible_facts['distribution'] == 'Fedora'
