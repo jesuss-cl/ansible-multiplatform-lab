@@ -826,6 +826,32 @@ code {
   font-size: clamp(3rem, 2.4rem + 2.6vw, 4.25rem);
 }
 
+/* Los nombres de opciones pasan completos a la línea siguiente. */
+.stat__label code,
+.panel__note code,
+.composition__rows code {
+  display: inline-block;
+}
+
+/* Columnas estrechas: las etiquetas y los nombres de archivo caben sin partirse. */
+@media (max-width: 30em), (min-width: 64em) and (max-width: 71.99em) {
+  .stats .stat {
+    padding-inline: var(--space-3);
+  }
+
+  .stat__note code {
+    padding: 0;
+    background: none;
+    font-size: 0.8125em;
+  }
+}
+
+@media (max-width: 22.49em) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
 .split {
   display: grid;
   gap: var(--space-2);
@@ -1487,6 +1513,12 @@ button.node[aria-pressed="true"]::after {
   font-weight: 400;
 }
 
+@media (max-width: 22.49em) {
+  .playbook__name {
+    font-size: 0.8125rem;
+  }
+}
+
 .tag {
   margin: 0;
   padding: 0.125rem var(--space-2);
@@ -1692,6 +1724,18 @@ button.node[aria-pressed="true"]::after {
     left: calc(var(--space-3) + 1rem);
     z-index: -1;
     border-left: 2px solid var(--color-line);
+  }
+}
+
+@media (max-width: 30em) {
+  .stage code {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 22.49em) {
+  .stage code {
+    font-size: 0.75em;
   }
 }
 

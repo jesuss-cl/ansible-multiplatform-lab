@@ -2,6 +2,13 @@
 
 Fecha: 17 de noviembre de 2026.
 
+> **Nota de contexto, diciembre de 2026.** Este informe se conserva como
+> registro histórico: los estados pendientes que describe son los del 17 de
+> noviembre de 2026. La autoría pública y la licencia MIT quedaron resueltas en
+> la Parte 94, y la publicación en GitHub, autorizada por el titular, en la
+> Parte 96. La rotación de las credenciales históricas sigue sin acreditarse.
+> [publication.md](publication.md) recoge el estado actual de la publicación.
+
 ## Resultado
 
 Copia de trabajo independiente preparada para revisión de portafolio.

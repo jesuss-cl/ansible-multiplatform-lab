@@ -7,7 +7,15 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Escaparate documental e interactivo de Ansible Multiplatform Lab: automatización de Ubuntu Server, Fedora Server y Windows 11 desde un controlador macOS ARM64.">
-<title>Ansible Multiplatform Lab · Escaparate técnico</title>
+<meta name="author" content="Jesús Cantos López">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Ansible Multiplatform Lab · Automatización de Ubuntu, Fedora y Windows 11">
+<meta property="og:description" content="Escaparate documental e interactivo de Ansible Multiplatform Lab: automatización de Ubuntu Server, Fedora Server y Windows 11 desde un controlador macOS ARM64.">
+<meta property="og:url" content="https://jesuss-cl.github.io/ansible-multiplatform-lab/showcase/">
+<title>Ansible Multiplatform Lab · Automatización de Ubuntu, Fedora y Windows 11</title>
+<link rel="canonical" href="https://jesuss-cl.github.io/ansible-multiplatform-lab/showcase/">
+<link rel="icon" type="image/svg+xml" href="../assets/banner.svg#svgView(viewBox(1110,60,400,360))">
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 </head>
@@ -73,6 +81,7 @@
       <div class="hero__actions">
         <a class="btn btn--primary" href="#arquitectura">Explorar arquitectura <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--secondary" href="#documentacion">Consultar documentación</a>
+        <a class="btn btn--secondary" href="https://github.com/jesuss-cl/ansible-multiplatform-lab">Ver en GitHub</a>
       </div>
       <p class="notice"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Escaparate documental e interactivo.</strong> No conectado a sistemas administrados.</span></p>
     </div>
@@ -113,10 +122,11 @@
         <li class="stat"><span class="stat__value">18</span><span class="stat__label">comprobaciones locales de Ansible</span><span class="stat__note"><code>validate_ansible.py</code></span></li>
         <li class="stat"><span class="stat__value">8</span><span class="stat__label">comprobaciones <code>--syntax-check</code></span><span class="stat__note">Una por playbook</span></li>
         <li class="stat"><span class="stat__value">8</span><span class="stat__label">comprobaciones <code>--list-hosts</code></span><span class="stat__note">Destinos de cada playbook, sin conectar</span></li>
-        <li class="stat"><span class="stat__value">20</span><span class="stat__label">destinos locales válidos</span><span class="stat__note">Enlaces e imágenes del escaparate</span></li>
+        <li class="stat"><span class="stat__value">20</span><span class="stat__label">destinos locales válidos</span><span class="stat__note">Enlaces e imágenes del escaparate en V12</span></li>
         <li class="stat"><span class="stat__value">7</span><span class="stat__label">imágenes SVG</span><span class="stat__note">Coincidentes con el manifiesto</span></li>
       </ul>
       <p class="panel__note">Los 156 controles y los 19 YAML forman parte de una de las 18 comprobaciones locales, que incluyen también los 8 <code>--syntax-check</code> y los 8 <code>--list-hosts</code>: estas cifras no se suman entre sí. <a href="#evidencias-b">Ver su composición</a>.</p>
+      <p class="panel__note">Esta página pertenece a V15, que añade tres archivos y enlaza los documentos en GitHub. Su validación local registra 52 archivos, 158 controles estáticos y 9 destinos locales; los demás recuentos coinciden con los de V12.</p>
     </article>
     <article class="panel panel--history" aria-labelledby="hist-title">
       <div class="panel__head">
@@ -242,7 +252,7 @@
   <header class="section__header">
     <p class="eyebrow"><span class="eyebrow__index">03</span>Diagramas</p>
     <h2 id="diagramas-title">Seis diagramas técnicos</h2>
-    <p class="section__lead">Vistas conceptuales renderizadas localmente desde sus fuentes Mermaid: no son planos de red, trazas de Ansible ni capturas de tráfico. <a href="../architecture.md">docs/architecture.md</a> conserva cada fuente con su interpretación y sus límites.</p>
+    <p class="section__lead">Vistas conceptuales renderizadas localmente desde sus fuentes Mermaid: no son planos de red, trazas de Ansible ni capturas de tráfico. <a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/architecture.md">docs/architecture.md</a> conserva cada fuente con su interpretación y sus límites.</p>
   </header>
   <ul class="gallery">
     <li><figure class="diagram" data-diagram>
@@ -300,13 +310,13 @@
       <figcaption>
         <span class="diagram__num">Diagrama 6</span>
         <h3>Límites de confianza</h3>
-        <p data-diagram-desc>Delimita las zonas de confianza y sus relaciones autorizadas: la salida solo llega al conjunto publicable como evidencia saneada. Representa la fase previa a la publicación.</p>
+        <p data-diagram-desc>Delimita las zonas de confianza y sus relaciones autorizadas: la salida solo llega al conjunto publicable como evidencia saneada, y cada publicación en GitHub exige auditoría y autorización.</p>
         <button type="button" class="btn btn--small" data-diagram-open hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-expand"/></svg>Ampliar</button>
         <a class="btn btn--small btn--ghost" href="../assets/diagrams/06-trust-boundaries.svg">SVG original</a>
       </figcaption>
     </figure></li>
   </ul>
-  <p class="note">Los diagramas se renderizaron localmente; su representación en GitHub u otras plataformas no se ha comprobado.</p>
+  <p class="note">Los diagramas se renderizaron localmente. Su visualización en GitHub se comprobó con un navegador basado en Chromium; no se han comprobado otras plataformas.</p>
 </section>
 
 <dialog class="viewer" id="diagram-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-desc">
@@ -535,7 +545,7 @@
       <p class="trust__intro">Abiertos y reconocidos en la documentación.</p>
       <ul class="trust__list">
         <li><strong>Credenciales históricas</strong><span>Exclusivas del laboratorio y conservadas fuera del conjunto; su rotación no está acreditada: deben rotarse antes de reutilizar, reactivar o exponer los sistemas.</span></li>
-        <li><strong>Repositorio Git</strong><span>Su índice y su historial requieren una auditoría propia antes de publicar.</span></li>
+        <li><strong>Repositorio Git</strong><span>Su índice y su historial deben auditarse de nuevo antes de cada publicación.</span></li>
         <li><strong>Guardas eludibles</strong><span>Por quien controla la ejecución o el código.</span></li>
         <li><strong>NTLM y HTTP</strong><span>NTLM con limitaciones frente a Kerberos; la página de demostración usa HTTP y muestra el hostname y la distribución.</span></li>
         <li><strong>Dependencias y certificados</strong><span>Sin auditoría de vulnerabilidades ni integración continua; vigencia de los certificados no gestionada.</span></li>
@@ -543,7 +553,7 @@
       </ul>
     </article>
   </div>
-  <p class="note">Este escaparate aplica una política de seguridad de contenidos restrictiva mediante una etiqueta meta, sin scripts ni recursos externos, peticiones de red, cookies ni almacenamiento. No constituye una certificación: las cabeceras HTTP de un eventual alojamiento deberán revisarse por separado. Detalle completo en <a href="../security.md">docs/security.md</a>.</p>
+  <p class="note">Este escaparate aplica una política de seguridad de contenidos restrictiva mediante una etiqueta meta, sin scripts ni recursos externos, peticiones de red, cookies ni almacenamiento. No constituye una certificación, y las cabeceras HTTP dependen del alojamiento, no de este proyecto. Detalle completo en <a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/security.md">docs/security.md</a>; para comunicar un problema de seguridad, consulta <a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 </section>
 
 <section class="section" id="evidencias" aria-labelledby="evidencias-title">
@@ -578,7 +588,7 @@
           <li><span class="units" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span><span><strong>8</strong> <code>--list-hosts</code></span></li>
         </ul>
       </figure>
-      <p>Con el inventario ficticio: sin ejecutar tareas ni conectar con los sistemas. Cada bloque representa una comprobación. <a href="../evidence/README.md">docs/evidence/README.md</a> conserva resúmenes saneados de validaciones anteriores.</p>
+      <p>Con el inventario ficticio: sin ejecutar tareas ni conectar con los sistemas. Cada bloque representa una comprobación. <a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/evidence/README.md">docs/evidence/README.md</a> conserva resúmenes saneados de validaciones anteriores.</p>
     </article>
     <article class="evidence__card evidence__card--pending" aria-labelledby="ev-c-title">
       <p class="evidence__key">C</p>
@@ -589,7 +599,7 @@
         <li>Aprovisionamiento integral de los sistemas desde cero.</li>
         <li>Idempotencia universal mediante aplicación repetida.</li>
         <li>Auditoría completa de vulnerabilidades.</li>
-        <li>Rotación de las credenciales históricas antes de reutilizar, reactivar o exponer los sistemas; auditoría del índice y del historial Git antes de publicar.</li>
+        <li>Rotación de las credenciales históricas antes de reutilizar, reactivar o exponer los sistemas.</li>
         <li>Persistencia del cambio de firewall de Fedora tras un reinicio real.</li>
       </ul>
     </article>
@@ -629,7 +639,7 @@
       </ul>
       <p class="deps__legend"><span class="chip chip--direct">4 directas</span> <span class="chip">14 transitivas</span></p>
       <p>Históricamente, un entorno nuevo se reconstruyó sin índices de paquetes desde 18 artefactos verificados por hash, y se comprobaron criptográficamente los 608 archivos declarados de <code>ansible.windows</code> 3.5.0. No se afirma la compatibilidad con otros sistemas, arquitecturas o versiones de Python.</p>
-      <p class="note">Mermaid CLI, Mermaid, Node.js, Puppeteer y Chrome solo se usaron para renderizar los diagramas: no son dependencias operativas del laboratorio. Procedimientos y límites en <a href="../setup.md">docs/setup.md</a>.</p>
+      <p class="note">Mermaid CLI, Mermaid, Node.js, Puppeteer y Chrome solo se usaron para renderizar los diagramas: no son dependencias operativas del laboratorio. Procedimientos y límites en <a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/setup.md">docs/setup.md</a>.</p>
     </div>
   </div>
 </section>
@@ -638,19 +648,19 @@
   <header class="section__header">
     <p class="eyebrow"><span class="eyebrow__index">09</span>Documentación</p>
     <h2 id="documentacion-title">Documentación técnica del proyecto</h2>
-    <p class="section__lead">Enlaces relativos a los documentos Markdown del proyecto. Su representación depende del entorno desde el que se consulten: un visor de Markdown los formatea, mientras que un servidor estático puede mostrarlos como texto plano. Los enlaces no dependen de ninguna URL pública.</p>
+    <p class="section__lead">Los documentos se abren en el <a href="https://github.com/jesuss-cl/ansible-multiplatform-lab">repositorio de GitHub</a>, que muestra el Markdown con formato. Esta página no los descarga ni los incorpora, así que consultarlos requiere conexión a Internet.</p>
   </header>
   <ul class="docs">
-    <li class="doc"><h3><a href="../../README.md">Presentación general</a></h3><p class="doc__path"><code>README.md</code></p><p>Visión de conjunto, resultados por contexto, playbooks, inicio seguro y limitaciones.</p></li>
-    <li class="doc"><h3><a href="../architecture.md">Arquitectura y diagramas</a></h3><p class="doc__path"><code>docs/architecture.md</code></p><p>Componentes, transportes, orquestación, límites de confianza y los seis diagramas con su fuente Mermaid.</p></li>
-    <li class="doc"><h3><a href="../setup.md">Instalación y reproducibilidad</a></h3><p class="doc__path"><code>docs/setup.md</code></p><p>Requisitos, modos de instalación, referencia de 18 paquetes con SHA-256 y preparación de los sistemas.</p></li>
-    <li class="doc"><h3><a href="../testing.md">Pruebas y validación</a></h3><p class="doc__path"><code>docs/testing.md</code></p><p>Validadores, matriz de playbooks, regresión funcional, idempotencia y criterios de aceptación.</p></li>
-    <li class="doc"><h3><a href="../security.md">Seguridad</a></h3><p class="doc__path"><code>docs/security.md</code></p><p>Modelo de confianza, credenciales, identidades, guardas, exclusiones Git y riesgos pendientes.</p></li>
-    <li class="doc"><h3><a href="../troubleshooting.md">Diagnóstico y recuperación</a></h3><p class="doc__path"><code>docs/troubleshooting.md</code></p><p>Manual para distinguir fallos locales, de transporte o de estado remoto, conservar evidencias y recuperar el servicio.</p></li>
-    <li class="doc"><h3><a href="../decisions.md">Decisiones</a></h3><p class="doc__path"><code>docs/decisions.md</code></p><p>Cambios controlados de la fase de profesionalización y su motivo.</p></li>
-    <li class="doc"><h3><a href="../publication.md">Preparación para publicación</a></h3><p class="doc__path"><code>docs/publication.md</code></p><p>Estado de referencia, comprobaciones previas, evidencias pendientes y descripción breve.</p></li>
-    <li class="doc"><h3><a href="../evidence/README.md">Índice de evidencias</a></h3><p class="doc__path"><code>docs/evidence/README.md</code></p><p>Procedencia, interpretación y límites de los resúmenes saneados.</p></li>
-    <li class="doc"><h3><a href="../../roles/apache/README.md">Rol apache</a></h3><p class="doc__path"><code>roles/apache/README.md</code></p><p>Requisitos, variables, comportamiento y validación del rol.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/README.md">Presentación general</a></h3><p class="doc__path"><code>README.md</code></p><p>Visión de conjunto, resultados por contexto, playbooks, inicio seguro y limitaciones.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/architecture.md">Arquitectura y diagramas</a></h3><p class="doc__path"><code>docs/architecture.md</code></p><p>Componentes, transportes, orquestación, límites de confianza y los seis diagramas con su fuente Mermaid.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/setup.md">Instalación y reproducibilidad</a></h3><p class="doc__path"><code>docs/setup.md</code></p><p>Requisitos, modos de instalación, referencia de 18 paquetes con SHA-256 y preparación de los sistemas.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/testing.md">Pruebas y validación</a></h3><p class="doc__path"><code>docs/testing.md</code></p><p>Validadores, matriz de playbooks, regresión funcional, idempotencia y criterios de aceptación.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/security.md">Seguridad</a></h3><p class="doc__path"><code>docs/security.md</code></p><p>Modelo de confianza, credenciales, identidades, guardas, exclusiones Git y riesgos pendientes.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/troubleshooting.md">Diagnóstico y recuperación</a></h3><p class="doc__path"><code>docs/troubleshooting.md</code></p><p>Manual para distinguir fallos locales, de transporte o de estado remoto, conservar evidencias y recuperar el servicio.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/decisions.md">Decisiones</a></h3><p class="doc__path"><code>docs/decisions.md</code></p><p>Cambios controlados de la fase de profesionalización y su motivo.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/publication.md">Preparación para publicación</a></h3><p class="doc__path"><code>docs/publication.md</code></p><p>Estado de referencia, publicación en GitHub, comprobaciones previas y evidencias pendientes.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/docs/evidence/README.md">Índice de evidencias</a></h3><p class="doc__path"><code>docs/evidence/README.md</code></p><p>Procedencia, interpretación y límites de los resúmenes saneados.</p></li>
+    <li class="doc"><h3><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/roles/apache/README.md">Rol apache</a></h3><p class="doc__path"><code>roles/apache/README.md</code></p><p>Requisitos, variables, comportamiento y validación del rol.</p></li>
   </ul>
 </section>
 
@@ -670,7 +680,7 @@
     <li>No demuestra la ausencia de vulnerabilidades.</li>
     <li>La regresión funcional histórica no se ha repetido sobre las líneas base posteriores, incluida V12.</li>
     <li>La reconstrucción estricta del entorno solo se ha comprobado en macOS ARM64.</li>
-    <li>No acredita la rotación de las credenciales históricas ni el estado del índice y del historial de ningún repositorio Git.</li>
+    <li>No acredita la rotación de las credenciales históricas.</li>
   </ul>
 </section>
 
@@ -683,9 +693,10 @@
       <p>Escaparate estático derivado del Trabajo de Fin de Grado de ASIR de Jesús Cantos López. Presenta resultados de la validación local de la línea base V12 y de una regresión funcional histórica, identificados por contexto.</p>
     </div>
     <ul class="site-footer__facts">
-      <li>Sin conexiones salientes, cookies, almacenamiento local ni telemetría.</li>
+      <li>Sin peticiones a terceros, cookies, almacenamiento local ni telemetría propia.</li>
       <li>HTML, CSS y JavaScript nativos, sin dependencias ni compilación.</li>
-      <li>© 2026 Jesús Cantos López. Licencia MIT: consulta <a href="../../LICENSE.md">LICENSE.md</a>.</li>
+      <li>© 2026 Jesús Cantos López. Licencia MIT: consulta <a href="https://github.com/jesuss-cl/ansible-multiplatform-lab/blob/main/LICENSE.md">LICENSE.md</a>.</li>
+      <li><a href="https://github.com/jesuss-cl/ansible-multiplatform-lab">Código fuente en GitHub</a></li>
       <li><a href="#inicio">Volver al inicio</a></li>
     </ul>
   </div>

@@ -34,7 +34,10 @@ vault_pass*
 vault-password*
 *.vault
 credentials.json
+credentials.yml
+*.credentials
 secrets.yml
+secrets.yaml
 .netrc
 
 # Claves privadas y certificados

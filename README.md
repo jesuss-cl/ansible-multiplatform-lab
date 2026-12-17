@@ -2,6 +2,12 @@
 
 # Ansible Multiplatform Lab
 
+> **[Explorar el escaparate interactivo →](https://jesuss-cl.github.io/ansible-multiplatform-lab/)**
+>
+> Arquitectura, seis diagramas ampliables y los ocho playbooks en una página
+> web. Es una demostración documental: no está conectada a ninguna
+> infraestructura real ni ejecuta Ansible.
+
 Laboratorio de automatización de infraestructura con Ansible que configura
 Ubuntu Server, Fedora Server y Windows 11 desde un controlador macOS, mediante
 SSH y WinRM sobre HTTPS. Deriva del TFG de ASIR «Implementación de un Entorno
@@ -27,21 +33,24 @@ validación local y documentación de seguridad.
 **Documentación técnica:** [Arquitectura y diagramas](docs/architecture.md) ·
 [Instalación](docs/setup.md) · [Seguridad](docs/security.md) ·
 [Pruebas](docs/testing.md) · [Diagnóstico](docs/troubleshooting.md) ·
-[Publicación](docs/publication.md)
+[Publicación](docs/publication.md) ·
+[Política de seguridad](SECURITY.md)
 
 ## Estado y resultados acreditados
 
 Las cifras de validación local de este conjunto corresponden a la línea base
 V12, consolidada y certificada durante la Parte 93 con el inventario ficticio
 y sin conexión con los sistemas administrados. Esos resultados no se
-extienden a modificaciones posteriores, que requieren una nueva validación.
-La revisión que incorpora la licencia MIT, la autoría pública, nuevas
-exclusiones de .gitignore y esta actualización documental no modifica
-playbooks, inventarios, tareas, handlers, plantillas, validadores ni
-dependencias: en el rol solo cambian los metadatos de autoría y licencia. El
-laboratorio cuenta también con una regresión funcional histórica satisfactoria
-sobre Ubuntu Server, Fedora Server y Windows 11, anterior a V9, que no se ha
-repetido sobre las líneas base posteriores.
+extienden a modificaciones posteriores, que requieren una nueva validación: la
+de V15, la versión que incluye este documento, figura en una fila propia.
+Las revisiones V13 a V15 incorporan la licencia MIT, la autoría pública, nuevas
+exclusiones de .gitignore, la política de seguridad y la preparación del
+escaparate para GitHub Pages. No modifican playbooks, inventarios, tareas,
+handlers, plantillas, validadores ni dependencias: en el rol solo cambian los
+metadatos de autoría y licencia. El laboratorio cuenta también con una
+regresión funcional histórica satisfactoria sobre Ubuntu Server, Fedora Server
+y Windows 11, anterior a V9, que no se ha repetido sobre las líneas base
+posteriores.
 
 | Evidencia | Resultado | Contexto |
 |---|---|---|
@@ -49,16 +58,18 @@ repetido sobre las líneas base posteriores.
 | Validador estático | 156/156 controles; 19/19 archivos YAML | V12 (Parte 93); es una de las 18 comprobaciones locales y sus controles no se suman a ellas |
 | Comprobaciones locales | 18/18: validador estático, versión de Ansible, 8 --syntax-check y 8 --list-hosts | V12 (Parte 93); inventario ficticio, sin ejecutar tareas ni conectar con los sistemas |
 | Escaparate e imágenes | 20/20 destinos locales del escaparate válidos; 7/7 imágenes SVG coincidentes con el manifiesto | V12 (Parte 93) |
+| Validación local de V15 | 52 archivos profesionales; 158/158 controles estáticos; 19/19 archivos YAML; 18/18 comprobaciones locales; 9/9 destinos locales del escaparate | V15 (Parte 97); inventario ficticio, sin ejecutar tareas ni conectar con los sistemas. Los dos controles añadidos corresponden a docs/index.html y docs/.nojekyll; hay menos destinos locales porque los documentos se enlazan en GitHub |
 | Dependencias Python | 18/18 verificadas por versión | Histórica: validaciones de V9, V10 y V11; no repetida sobre V12 |
 | Regresión funcional | 23 tareas de verificación satisfactorias: 9 en Ubuntu Server, 9 en Fedora Server y 5 en Windows 11 | Histórica, anterior a V9; no repetida sobre V9 ni sobre líneas base posteriores |
 
-Sobre V12 no se han ejecutado pruebas funcionales remotas. «Vn» identifica
-las líneas base internas sucesivas del conjunto profesional, cada una
-verificada frente a su propio manifiesto, y «Parte N», la etapa de desarrollo
-en la que se obtuvo un resultado; ninguna de las dos es una versión publicada.
-Las líneas base anteriores conservan sus propias cifras como históricas: 39
-archivos y 146 controles estáticos en V9 y V10, y 46 archivos y 153 controles
-en V11.
+Sobre V12 y las líneas base posteriores no se han ejecutado pruebas
+funcionales remotas. «Vn» identifica las líneas base internas sucesivas del
+conjunto profesional, cada una verificada frente a su propio manifiesto, y
+«Parte N», la etapa de desarrollo en la que se obtuvo un resultado; ninguna de
+las dos es un número de versión pública. La primera línea base publicada en
+GitHub fue V14. Las anteriores conservan sus propias cifras como históricas:
+39 archivos y 146 controles estáticos en V9 y V10, y 46 archivos y 153
+controles en V11.
 
 Las cifras proceden de contextos distintos y no deben sumarse. La regresión
 comprobó el estado resultante de sistemas ya preparados: no equivale a un
@@ -368,7 +379,7 @@ portabilidad.
 
 ## Validación y pruebas
 
-| Comprobación | Último resultado acreditado | Alcance |
+| Comprobación | Resultado acreditado | Alcance |
 |---|---|---|
 | Validador estático | 156/156 controles; 19/19 archivos YAML | Línea base V12 (Parte 93); lee los archivos sin crear procesos ni usar la red |
 | Validador de Ansible | 18/18 comprobaciones: validador estático, versión de Ansible y, en los 8 playbooks, --syntax-check y --list-hosts | Línea base V12 (Parte 93); inventario ficticio, sin conexión con los sistemas |
@@ -377,11 +388,12 @@ portabilidad.
 
 Los resultados de los validadores corresponden a la línea base V12, acreditada
 durante la Parte 93 sin pruebas funcionales remotas, y no se extienden a
-modificaciones posteriores, que requieren una nueva validación. Estas
-validaciones usan el inventario ficticio y no necesitan las máquinas
-virtuales: --syntax-check no ejecuta tareas y --list-hosts no comprueba la
-conectividad. Los 156 controles estáticos forman parte de una de las 18
-comprobaciones locales y no se suman a ellas.
+modificaciones posteriores, que requieren una nueva validación. En V15, el
+validador estático registra 158 controles y los demás recuentos de la tabla no
+cambian. Estas validaciones usan el inventario ficticio y no necesitan las
+máquinas virtuales: --syntax-check no ejecuta tareas y --list-hosts no
+comprueba la conectividad. Los 156 controles estáticos forman parte de una de
+las 18 comprobaciones locales y no se suman a ellas.
 [docs/evidence/README.md](docs/evidence/README.md) indexa los resúmenes
 saneados de los resultados históricos y de las validaciones locales de V9 y
 V12; los registros detallados originales se conservan de forma privada.
@@ -427,22 +439,28 @@ controles y los riesgos pendientes.
 
 ## Escaparate interactivo
 
-[docs/showcase/index.html](docs/showcase/index.html) presenta el laboratorio
-en una página estática e interactiva, pensada para una revisión técnica
-rápida: arquitectura con los tres sistemas administrados, los seis diagramas
-con ampliación, un explorador de los ocho playbooks, el flujo de trabajo por
-etapas, los controles de seguridad, las evidencias y sus límites.
+El [escaparate interactivo](https://jesuss-cl.github.io/ansible-multiplatform-lab/)
+presenta el laboratorio en una página estática, pensada para una revisión
+técnica rápida: arquitectura con los tres sistemas administrados, los seis
+diagramas con ampliación, un explorador de los ocho playbooks, el flujo de
+trabajo por etapas, los controles de seguridad, las evidencias y sus límites.
 
 Es una demostración documental, no una consola operativa: no se conecta con
 las máquinas administradas, no ejecuta Ansible ni otros comandos, no muestra
 datos en tiempo real y no usa recursos externos, cookies ni almacenamiento
-del navegador. Sus cifras proceden de la validación local de la línea base
-V12 y de la regresión remota histórica, presentadas por separado y con su
-alcance.
+del navegador. Sus cifras proceden de la validación local y de la regresión
+remota histórica, presentadas por separado y con su alcance.
 
-Consta de tres archivos (`index.html`, `styles.css` y `app.js`), sin
-dependencias ni compilación, y reutiliza los SVG de `docs/assets/`. Para
-verlo en local puede servirse únicamente en la interfaz loopback, siempre
+Su código está en [docs/showcase](docs/showcase): tres archivos (`index.html`,
+`styles.css` y `app.js`), sin dependencias ni compilación, que reutilizan los
+SVG de `docs/assets/`. La publicación web está preparada para GitHub Pages, con
+la carpeta `/docs` de la rama `main` como origen y sin flujos de trabajo
+propios: `docs/index.html` dirige al escaparate y `docs/.nojekyll` evita que
+Jekyll procese los archivos. Las cabeceras HTTP de esa publicación las define
+GitHub; la página solo declara su política de seguridad de contenidos mediante
+una etiqueta meta.
+
+Para verlo en local puede servirse únicamente en la interfaz loopback, siempre
 desde la raíz de una copia profesional limpia, sin inventarios privados,
 archivos locales ni otros elementos ajenos al conjunto profesional:
 
@@ -452,19 +470,18 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Después se abre `http://127.0.0.1:8000/docs/showcase/index.html` y el
 servidor se detiene con `Ctrl+C`. Ese servidor expone todo el directorio
-desde el que se inicia y no es apto para producción. Abierto directamente
-desde el disco, el contenido sigue siendo legible, aunque algunos
-navegadores pueden restringir la hoja de estilos, el script o las imágenes
-en `file://`. El escaparate no está desplegado en ningún alojamiento: en el
-repositorio, el enlace abre el código fuente del archivo HTML, no una web
-publicada, y cualquier publicación requerirá autorización y una revisión
-propia de las cabeceras HTTP.
+desde el que se inicia y no es apto para producción. La página funciona en
+local sin conexión a Internet, salvo los enlaces a los documentos, la licencia
+y el repositorio, que se abren en GitHub. Abierto directamente desde el disco,
+el contenido sigue siendo legible, aunque algunos navegadores pueden
+restringir la hoja de estilos, el script o las imágenes en `file://`.
 
 ## Documentación
 
 - [Arquitectura, alcance y diagramas](docs/architecture.md)
 - [Instalación y requisitos](docs/setup.md)
 - [Seguridad y secretos](docs/security.md)
+- [Política de seguridad y notificación de vulnerabilidades](SECURITY.md)
 - [Pruebas locales y operativas](docs/testing.md)
 - [Diagnóstico de incidencias](docs/troubleshooting.md)
 - [Decisiones y cambios controlados](docs/decisions.md)
@@ -501,8 +518,9 @@ Limitaciones conocidas:
 - La reconstrucción estricta del entorno solo se ha verificado en macOS ARM64.
 - No se ha demostrado la ausencia de vulnerabilidades en las dependencias.
 - La página de demostración usa HTTP, no un servicio TLS de producción.
-- Los diagramas SVG se renderizaron localmente; no se ha comprobado su
-  representación en GitHub ni en otros visores Markdown.
+- Los diagramas se renderizaron localmente. En la Parte 96 se comprobó, con un
+  navegador basado en Chromium, que GitHub muestra los SVG y los bloques
+  Mermaid; no se han comprobado otros navegadores ni otros visores Markdown.
 - Active Directory, GPO, WSUS y la administración de dominios quedan fuera del
   alcance.
 - La rotación de las credenciales históricas no está acreditada, y el índice y

@@ -18,6 +18,38 @@ autoriza por sí mismo una publicación. El proyecto no se presenta como
 validado funcionalmente sobre las líneas base recientes, seguro para
 producción ni compatible con cinco invitados.
 
+## Publicación en GitHub
+
+La línea base V14 se publicó el 16 de diciembre de 2026, con la autorización
+explícita del titular, en el repositorio público
+[jesuss-cl/ansible-multiplatform-lab](https://github.com/jesuss-cl/ansible-multiplatform-lab).
+Una descarga independiente, sin credenciales, coincidió byte a byte con los 49
+archivos certificados.
+
+La revisión siguiente, V15, mejora la presentación sin cambiar el código de
+automatización: destaca el escaparate en el README, añade una
+[política de seguridad](../SECURITY.md), actualiza el diagrama 6 y las
+exclusiones de Git, y prepara la publicación web.
+
+El escaparate permite conocer el proyecto desde el navegador, sin clonar el
+repositorio ni instalar nada. Es una página estática y documental, sin conexión
+con los sistemas administrados. Su publicación web está preparada para GitHub
+Pages con estas condiciones:
+
+- Origen en la carpeta `/docs` de la rama `main`, sin compilación ni flujos de
+  trabajo propios; `docs/.nojekyll` evita el procesamiento de Jekyll.
+- Entrada en <https://jesuss-cl.github.io/ansible-multiplatform-lab/>, que
+  dirige al escaparate, en `/showcase/`.
+- Documentos, licencia y código enlazados en GitHub, que da formato al
+  Markdown; GitHub Pages solo sirve el contenido de `/docs`.
+- Cabeceras HTTP definidas por GitHub; la página solo declara su política de
+  seguridad de contenidos mediante una etiqueta meta.
+
+Todo el contenido de `/docs` queda accesible desde esa dirección, por lo que la
+revisión previa debe abarcar la carpeta completa. Después de cada despliegue
+conviene comprobar la respuesta HTTPS, la redirección, los recursos y los
+enlaces.
+
 ## Comprobaciones antes de cada publicación
 
 1. Mantener el original académico y sus respaldos en una ubicación privada

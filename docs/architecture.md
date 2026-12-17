@@ -12,9 +12,9 @@ funcional histórica: un controlador macOS y tres sistemas administrados. El
 inventario operativo, las credenciales y la configuración real de la red
 quedan fuera del conjunto. Los seis diagramas son conceptuales, no planos de
 red, trazas de Ansible ni capturas de tráfico. Cada uno se muestra como imagen
-SVG renderizada a partir de su fuente Mermaid, que se conserva sin cambios en
-un bloque desplegable, y el texto de cada apartado mantiene la información
-esencial aunque la plataforma de lectura no represente la imagen ni la fuente.
+SVG renderizada a partir de su fuente Mermaid, que se conserva en un bloque
+desplegable, y el texto de cada apartado mantiene la información esencial
+aunque la plataforma de lectura no represente la imagen ni la fuente.
 [Generación de los recursos visuales](#generación-de-los-recursos-visuales)
 describe su origen y los límites de su comprobación.
 
@@ -591,7 +591,7 @@ flowchart TB
     subgraph ZE["E · Evidencias y revisión previa a la publicación"]
         RIN["Registros internos de ejecución"]
         AUD["Auditoría previa a la publicación"]
-        PUB["Repositorio público futuro, no creado"]
+        PUB["Repositorio público · GitHub"]
     end
     OPR -->|"inicia operaciones autorizadas"| ANS
     PRV -->|"selección explícita al ejecutar"| ANS
@@ -611,12 +611,10 @@ flowchart TB
 una operación; las discontinuas, flujos sujetos a revisión o autorización
 humana. Inventario y credenciales llegan al controlador solo al ejecutar, y
 ninguna flecha lleva secretos ni datos operativos al conjunto publicable, al
-que la salida solo llega como evidencia saneada. El diagrama representa la
-fase previa a la publicación: el nodo «Repositorio público futuro, no creado»
-describe aquel momento, y cualquier publicación requiere auditoría previa y
-autorización explícita. La fuente Mermaid y el SVG se conservan sin cambios
-para que sigan coincidiendo; la etiqueta se actualizará en una revisión
-posterior de los recursos visuales.
+que la salida solo llega como evidencia saneada. El nodo «Repositorio público ·
+GitHub» es el repositorio del proyecto, publicado por primera vez el 16 de
+diciembre de 2026. Las flechas que conducen a él se aplican a cada
+publicación: auditoría previa del conjunto final y autorización explícita.
 
 **Límites.** Son límites conceptuales, no garantías de aislamiento físico:
 varias zonas pueden compartir equipo y su separación depende de
@@ -658,13 +656,13 @@ arquitectónica de esta revisión.
   automatizados.
 - Active Directory, GPO, WSUS y la administración de dominios quedan fuera del
   alcance.
-- Riesgos asociados a la publicación: rotación de las credenciales históricas
-  no acreditada y auditoría necesaria del índice y del historial de cualquier
-  repositorio que aloje el conjunto.
+- Riesgos asociados a la publicación: la rotación de las credenciales
+  históricas no está acreditada, y el índice y el historial del repositorio
+  público deben auditarse de nuevo antes de cada publicación.
 - No se documentan el modo de red ni las versiones exactas de los invitados.
-- Los seis diagramas se analizaron y renderizaron localmente con Mermaid CLI,
-  pero no se ha comprobado su representación en GitHub ni en otras
-  plataformas de lectura.
+- Los seis diagramas se analizaron y renderizaron localmente con Mermaid CLI.
+  Su visualización en GitHub solo se ha comprobado con un navegador basado en
+  Chromium, y no se ha comprobado en otras plataformas de lectura.
 
 La ausencia de evidencias de una operación no demuestra que no se haya
 realizado; solo indica que este conjunto no la acredita.
@@ -679,23 +677,27 @@ técnica.
 ## Generación de los recursos visuales
 
 Las seis imágenes SVG de docs/assets/diagrams se generaron localmente a partir
-de los seis bloques Mermaid de este documento, que se conservan sin cambios.
-Se usaron Mermaid CLI 12.2.0 y Mermaid 12.4.1, sobre Node.js 24.21.0, con
-Google Chrome 158.0.8127.108 controlado por Puppeteer 25.19.0. La
-configuración de renderizado empleó etiquetas SVG sin HTML incrustado, el
-nivel de seguridad strict de Mermaid y un tema claro con texto oscuro y
-acentos azules. Cada SVG se incorpora tal como se generó, sin editarlo ni
-optimizarlo, y su SHA-256 coincide con el registrado durante el renderizado.
-Una prueba negativa confirmó que el analizador rechaza una fuente Mermaid
-inválida.
+de los seis bloques Mermaid de este documento. Se usaron Mermaid CLI 12.2.0 y
+Mermaid 12.4.1, sobre Node.js 24.21.0, con Google Chrome 158.0.8127.108
+controlado por Puppeteer 25.19.0. La configuración de renderizado empleó
+etiquetas SVG sin HTML incrustado, el nivel de seguridad strict de Mermaid y un
+tema claro con texto oscuro y acentos azules. Los SVG de los diagramas 1 a 5 se incorporan tal como se
+generaron, sin editarlos ni optimizarlos, y su SHA-256 coincide con el
+registrado durante el renderizado. En el diagrama 6 se actualizó después la
+etiqueta del repositorio público, a la vez en la fuente Mermaid y en el texto
+del SVG y sin volver a renderizarlo: las zonas, las relaciones, los colores y
+la geometría no cambian. Una prueba negativa confirmó que el analizador rechaza
+una fuente Mermaid inválida.
 
 Estas comprobaciones acreditan el análisis sintáctico y el renderizado local
 de las fuentes. Un análisis XML preliminar no encontró scripts, manejadores de
 eventos, foreignObject, referencias externas ni URI de datos, y la hoja de
 estilos que genera Mermaid incluye reglas de animación genéricas que ningún
-elemento utiliza. Nada de ello constituye una certificación de seguridad ni
-acredita la representación en GitHub u otras plataformas, que no se ha
-comprobado. Para los diagramas 2, 3 y 4 se repitió el renderizado local
+elemento utiliza. Nada de ello constituye una certificación de seguridad. La
+visualización en GitHub se comprobó aparte, durante la Parte 96 y con un
+navegador basado en Chromium: los seis SVG y los seis bloques Mermaid se
+mostraron sin errores. No se han comprobado otros navegadores ni otras
+plataformas. Para los diagramas 2, 3 y 4 se repitió el renderizado local
 con flowchart.wrappingWidth de 340, sin modificar las fuentes, para evitar
 dividir nombres de archivo y dominios de ejemplo a mitad de palabra. La
 inspección de las imágenes PNG confirmó la mejora de esas etiquetas.
